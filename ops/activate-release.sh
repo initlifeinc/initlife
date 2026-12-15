@@ -2,10 +2,18 @@
 # Switch the entire public site to an existing release. Run from the repository.
 set -eu
 if [ "$#" -ne 1 ]; then
-  echo "Usage: $0 <deployed-commit-or-branch>" >&2
+  echo "Usage: $0 <journal|card|deployed-commit>" >&2
   exit 2
 fi
-sha=$(git rev-parse --verify --short --end-of-options "$1^{commit}")
+case "$1" in
+  journal|card)
+    ref=$(awk -F= -v name="$1" '$1 == name {print $2}' "$(dirname "$0")/releases.conf")
+    case "$ref" in
+      ''|*[!0-9a-f]*) echo "Invalid release for $1" >&2; exit 2 ;;
+    esac ;;
+  *) ref=$1 ;;
+esac
+sha=$(git rev-parse --verify --short=7 --end-of-options "$ref^{commit}")
 ssh -o BatchMode=yes root@aliyun_server sh -s -- "$sha" <<'REMOTE'
 set -eu
 cd /root/workspace/initlife_website
