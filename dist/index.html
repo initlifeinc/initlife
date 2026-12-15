@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>生活与工作手记 — InitLife</title>
   <meta name="description" content="我是 InitLife，一名独立开发者。在这里记下生活里的小事、工作中的思考，也聊聊自己做的软件。">
-  <meta name="theme-color" content="#f6f7fb">
+  <meta name="theme-color" content="#fcfcfa">
   <link rel="canonical" href="https://initlife.com/">
   <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/">
   <link rel="alternate" hreflang="en" href="https://initlife.com/en/">
@@ -15,44 +15,74 @@
   <meta property="og:description" content="我是 InitLife，一名独立开发者。在这里记下生活里的小事、工作中的思考，也聊聊自己做的软件。">
   <meta property="og:url" content="https://initlife.com/">
   <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
-  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
-  <script src="/assets/site.js?v=20261215-journal" defer></script>
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=20261215-notes" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header" data-header data-site-header></header>
   <main class="frame" id="main">
-    <div class="intro">
-      <h1>生活与工作手记<span>。</span></h1>
-      <p>我是 InitLife，一名独立开发者。在这里记下生活里的小事、工作中的思考，也聊聊自己做的软件。</p>
+    <div class="intro" data-enter>
+      <div>
+        <h1>生活与工作手记</h1>
+        <p>我是 InitLife，一名独立开发者。<br>这里写生活里的小事，也写我怎样做软件。</p>
+      </div>
+      <img src="/assets/desk.webp" width="800" height="320" alt="蓝色钢笔画，咖啡杯和电脑旁，一只猫趴在书上打盹">
     </div>
-    <section aria-label="最近的文字">
-      <a class="entry" href="blog.html#photos">
-        <span class="tag">生活随笔</span>
-        <div><h2>给照片留一句话</h2><p>一张晚饭的照片，手机能记住拍摄时间和地点。可那天为什么多摆了一副碗筷，只有当时在场的人知道。</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="entry" href="blog.html#homepage">
-        <span class="tag">工作记录</span>
-        <div><h2>把文章放回首页</h2><p>原来的主页像一张名片，最醒目的地方留给了作品链接。想读我写过的东西，反倒找不到入口。</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="entry" href="diary-search.html">
-        <span class="tag">开发日记</span>
-        <div><h2>搜“163”，为什么邮箱排在第二页？</h2><p>我给 SecretBankX 的搜索功能出了一道小考题。两个资料库，四条记录，每页只准显示一条。然后搜“163”。</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="entry" href="blog.html#diary">
-        <span class="tag">系列文章</span>
-        <div><h2>六篇开发日记</h2><p>从鸿蒙底栏的留白，到 Apple Watch 上迟到的消息，记下我在不同平台上做 SecretBankX 的一些细节。</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="entry" href="blog-secretbankx-local-first.html">
-        <span class="tag">开发手记</span>
-        <div><h2>为什么 SecretBankX 坚持本地优先</h2><p>做 SecretBankX 时，我想先回答一个问题。如果这会儿没有网络，我还能打开刚刚保存的资料吗？</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </section>
+    <nav class="filters" aria-label="文章分类">
+      <a href="#all" id="all" data-category="all">全部<small>9</small></a>
+      <a href="#life" id="life" data-category="life">生活随笔<small>1</small></a>
+      <a href="#work" id="work" data-category="work">工作记录<small>1</small></a>
+      <a href="#diary" id="diary" data-category="diary">开发日记<small>7</small></a>
+    </nav>
+    <div class="feed">
+        <a class="post" id="photos" data-kind="life" href="note-photos.html">
+          <time datetime="2026-12-15">12.15</time>
+          <div><h2>给照片留一句话</h2><p>手机记得一顿晚饭的时间和地点，却不知道那天为什么多摆了一副碗筷。</p></div>
+          <span class="topic">生活随笔</span>
+        </a>
+        <a class="post" id="homepage" data-kind="work" href="note-homepage.html">
+          <time datetime="2026-12-15">12.15</time>
+          <div><h2>把文章放回首页</h2><p>原来的主页像一张名片。想读我写过的东西，反倒找不到入口。</p></div>
+          <span class="topic">工作记录</span>
+        </a>
+        <a class="post" id="search" data-kind="diary" href="diary-search.html">
+          <time datetime="2026-12-15">12.15</time>
+          <div><h2>搜“163”，为什么邮箱排在第二页？</h2><p>两个资料库，四条记录，每页只显示一条。我给搜索功能出了一道小考题。</p></div>
+          <span class="topic">跨平台</span>
+        </a>
+        <a class="post" id="android-save" data-kind="diary" href="diary-android-save.html">
+          <time datetime="2026-12-15">12.15</time>
+          <div><h2>保存密码时，我先试了一遍“取消”</h2><p>点了同意，又在解锁时改了主意。这次保存应该算数吗？</p></div>
+          <span class="topic">Android</span>
+        </a>
+        <a class="post" id="harmony-tabs" data-kind="diary" href="diary-harmony-tabs.html">
+          <time datetime="2026-12-15">12.15</time>
+          <div><h2>底栏左右各多出来的 7 vp</h2><p>底栏的胶囊看着有点窄。改了宽度，两头的空隙却一点没变。</p></div>
+          <span class="topic">鸿蒙</span>
+        </a>
+        <a class="post" id="watch" data-kind="diary" href="diary-watch.html">
+          <time datetime="2026-12-13">12.13</time>
+          <div><h2>旧消息会把移除的验证码带回手表吗？</h2><p>手机先发清单，再撤销授权。要是手表接收消息的顺序反过来呢？</p></div>
+          <span class="topic">Apple Watch</span>
+        </a>
+        <a class="post" id="mac-unlock" data-kind="diary" href="diary-mac-unlock.html">
+          <time datetime="2026-12-13">12.13</time>
+          <div><h2>没有 Touch ID 的 Mac，解锁按钮写什么？</h2><p>为了解锁按钮上的一行小字，我画了一张四格表。</p></div>
+          <span class="topic">macOS</span>
+        </a>
+        <a class="post" id="icloud" data-kind="diary" href="diary-icloud.html">
+          <time datetime="2026-12-10">12.10</time>
+          <div><h2>测一次恢复，我为什么要找第三个空目录</h2><p>我给测试账号改了几个字的备注，最后就靠它判断恢复有没有成功。</p></div>
+          <span class="topic">iOS · iCloud</span>
+        </a>
+        <a class="post" id="local-first" data-kind="diary" href="blog-secretbankx-local-first.html">
+          <time datetime="2026-09-20">09.20</time>
+          <div><h2>为什么 SecretBankX 坚持本地优先</h2><p>如果现在断了网，我还能打开刚刚保存的资料吗？</p></div>
+          <span class="topic">开发日记</span>
+        </a>
+    </div>
+    <a class="browse" href="blog.html">按月份浏览 →</a>
   </main>
   <footer class="card-footer frame">
     <p>© <span data-year>2026</span> InitLife</p>

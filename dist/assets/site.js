@@ -6,6 +6,7 @@
   const language = alternate
     ? '<a class="language-link" href="' + new URL(alternate.href).pathname + '" lang="' + (en ? 'zh-CN' : 'en') + '">' + (en ? '中文' : 'EN') + '</a>'
     : '';
+  const archive = location.pathname.endsWith('/blog.html');
   const header = document.querySelector('[data-site-header]');
   if (header) header.innerHTML = `
     <div class="${journal ? 'card-header frame' : 'shell nav-wrap'}">
@@ -14,17 +15,43 @@
         <span>InitLife</span>
       </a>
       <nav aria-label="${en ? 'Main navigation' : '主导航'}">
-        <a href="${home}blog.html">${en ? 'Journal' : '随笔'}</a>
+        ${journal ? `<a href="${home}" ${document.querySelector('.feed') ? 'aria-current="page"' : ''}>${en ? 'Journal' : '手记'}</a>` : ''}
+        <a href="${home}blog.html" ${archive ? 'aria-current="page"' : ''}>${en ? 'Archive' : '归档'}</a>
         ${language}
-        <a class="message-link" href="mailto:initlifeltd@gmail.com">${en ? 'Email me' : '给我留言'}</a>
+        <a class="message-link" href="mailto:initlifeltd@gmail.com">${en ? 'Email' : '留言'}</a>
       </nav>
     </div>`;
   const switcher = header?.querySelector('.language-link');
-  if (switcher) {
-    const syncAnchor = () => { switcher.hash = location.hash; };
-    syncAnchor();
-    window.addEventListener('hashchange', syncAnchor);
+  const categories = [...document.querySelectorAll('[data-category]')];
+  const posts = [...document.querySelectorAll('[data-kind]')];
+  const update = () => {
+    if (switcher) switcher.hash = location.hash;
+    if (!categories.length) return;
+    const hash = location.hash.slice(1);
+    const selected = categories.find(link => link.dataset.category === hash) || categories[0];
+    for (const link of categories) {
+      if (link === selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    const kind = selected.dataset.category;
+    for (const post of posts) post.hidden = kind !== 'all' && post.dataset.kind !== kind;
+    for (const group of document.querySelectorAll('.archive section')) {
+      group.hidden = !group.querySelector('[data-kind]:not([hidden])');
+    }
+    for (const link of document.querySelectorAll('.browse, .card-header nav a:not(.message-link):not(.language-link)')) {
+      link.hash = kind === 'all' ? '' : kind;
+    }
+  };
+  for (const link of categories) {
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      update();
+    });
   }
+  window.addEventListener('hashchange', update);
+  update();
   document.querySelectorAll('[data-year]').forEach(node => {
     node.textContent = String(new Date().getFullYear());
   });
