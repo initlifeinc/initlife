@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Could an old message bring back a removed code? — InitLife</title>
+  <meta name="description" content="While working on one-time codes for Apple Watch, I set up a puzzle. The phone sends a list, then removes one account. The watch receives the removal first and the list second. Which wins?">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/en/diary-watch.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-watch.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-watch.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-watch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Could an old message bring back a removed code? — InitLife">
+  <meta property="og:description" content="While working on one-time codes for Apple Watch, I set up a puzzle. The phone sends a list, then removes one account. The watch receives the removal first and the list second. Which wins?">
+  <meta property="og:url" content="https://initlife.com/en/diary-watch.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#watch">← SecretBankX · Dev diary</a>
+      <h1>Could an old message bring back a removed code?</h1>
+      <div class="tag"><time datetime="2026-12-13">2026.12.13</time> · Apple Watch</div>
+      <p>While working on one-time codes for Apple Watch, I set up a puzzle. The phone sends a list, then removes one account. The watch receives the removal first and the list second. Which wins?</p>
+      <h2>Reversing two messages</h2>
+      <p>Suppose I pick two accounts for a trip, A and B. A moment later I decide I only need A and untick B. Even if the original list has only just arrived on the watch, its permission for B is already out of date.</p>
+      <p>Replacing everything on each arrival would quietly bring B back. The easy case to miss is when the removal arrives before there’s even a B on the watch to delete.</p>
+      <h2>What the watch needs to remember</h2>
+      <p>I kept a record of revocations on the watch so it can check the permission version of a late list. In the test I deliver the removal, feed in the old list and look for B. That out-of-order test passed.</p>
+      <p>There’s a variation. Remove A and B separately and the two removals can also arrive in reverse order. Keeping only the latest message could lose one of them. I added a separate case for that. Delivery after a long disconnection still needs a paired-device check.</p>
+      <nav class="adjacent" aria-label="Dev diary">
+        <a href="diary-harmony-tabs.html"><span>Previous</span>The extra 7 vp on each side</a>
+        <a href="diary-mac-unlock.html"><span>Next</span>What should the button say on a Mac without Touch ID?</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

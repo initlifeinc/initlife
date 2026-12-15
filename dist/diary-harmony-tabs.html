@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>底栏左右各多出来的 7 vp — InitLife</title>
+  <meta name="description" content="整理鸿蒙 1.0.0（构建号 1）的打包记录时，我想起了底栏那四个标签。我把选中背景挪到最左边，再挪到最右边，胶囊两头的留白就格外显眼。上下看着挺合适，左右却像缩进去了一截。">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-harmony-tabs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="底栏左右各多出来的 7 vp — InitLife">
+  <meta property="og:description" content="整理鸿蒙 1.0.0（构建号 1）的打包记录时，我想起了底栏那四个标签。我把选中背景挪到最左边，再挪到最右边，胶囊两头的留白就格外显眼。上下看着挺合适，左右却像缩进去了一截。">
+  <meta property="og:url" content="https://initlife.com/diary-harmony-tabs.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#harmony-tabs">← SecretBankX · 开发日记</a>
+      <h1>底栏左右各多出来的 7 vp</h1>
+      <div class="tag"><time datetime="2026-12-15">2026.12.15</time> · 鸿蒙</div>
+      <p>整理鸿蒙 1.0.0（构建号 1）的打包记录时，我想起了底栏那四个标签。我把选中背景挪到最左边，再挪到最右边，胶囊两头的留白就格外显眼。上下看着挺合适，左右却像缩进去了一截。</p>
+      <h2>先算一道减法</h2>
+      <p>系统悬浮底栏在两端各留了 12 vp。这里的 vp 是鸿蒙布局用的尺寸单位。选中背景上下各留了 5 vp。如果想让最外侧也留 5 vp，正好要往外多画 7 vp。</p>
+      <p>麻烦在于，每个标签都有自己的边界。直接把里面的背景加宽，伸出去的部分会被裁掉。数值改对了，眼睛看到的还是原来的边。</p>
+      <h2>把背景拿出来单独画</h2>
+      <p>我把四个标签共用的背景放到底栏这一层，量出一个标签的实际宽度，再给胶囊加上左右合计 14 vp。切换时只移动这一块背景。它也不接收点击，手指落下去，仍由下面的标签响应。</p>
+      <p>改完我又去看中间两项。连续点几下，没走完的动画会不会把选中态拉回去？打开减少动态效果后会怎样？这两种情况也进了底栏状态测试。为了调两头的空隙，最后倒把中间这段路仔细走了一遍。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-android-save.html"><span>上一篇</span>保存密码时，我先试了一遍“取消”</a>
+        <a href="diary-watch.html"><span>下一篇</span>旧消息会把移除的验证码带回手表吗？</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

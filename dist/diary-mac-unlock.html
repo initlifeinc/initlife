@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>没有 Touch ID 的 Mac，解锁按钮写什么？ — InitLife</title>
+  <meta name="description" content="这周做手表相关的功能，顺手碰到了 Mac 版的一行小字。假如一台 Mac 用不了指纹，却可以借助手表确认身份，设置里还应该写“使用 Touch ID”吗？">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-mac-unlock.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="没有 Touch ID 的 Mac，解锁按钮写什么？ — InitLife">
+  <meta property="og:description" content="这周做手表相关的功能，顺手碰到了 Mac 版的一行小字。假如一台 Mac 用不了指纹，却可以借助手表确认身份，设置里还应该写“使用 Touch ID”吗？">
+  <meta property="og:url" content="https://initlife.com/diary-mac-unlock.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#mac-unlock">← SecretBankX · 开发日记</a>
+      <h1>没有 Touch ID 的 Mac，解锁按钮写什么？</h1>
+      <div class="tag"><time datetime="2026-12-13">2026.12.13</time> · macOS</div>
+      <p>这周做手表相关的功能，顺手碰到了 Mac 版的一行小字。假如一台 Mac 用不了指纹，却可以借助手表确认身份，设置里还应该写“使用 Touch ID”吗？</p>
+      <h2>先把四种情况写下来</h2>
+      <p>我把指纹和手表各画成一个开关。两个都能用、只能用指纹、只能用手表、两个都用不了。四格填完，最容易被忽略的是第三格。以前看到没有指纹，判断很容易就到此为止。</p>
+      <p>现在写进测试的规则是，能用 Touch ID 时先显示大家熟悉的名字。没有指纹、系统又报告手表可用时，才显示 Apple Watch。两项都不可用，就不凭空给出一个选项。</p>
+      <h2>按钮后面还有一道门</h2>
+      <p>改完文字，我又翻到钥匙串那段代码。弹出身份确认是一件事，确认完能不能读到解锁所需的内容又是另一件事。如果前面让手表确认，后面却只接受指纹，就会出现最让人摸不着头脑的一幕：刚确认完，窗口却依然锁着。</p>
+      <p>于是同一张四格表又用了一次，这回核对的是钥匙串的访问条件。代码里已经有了这组检查。我还想在一台没有 Touch ID、配了手表的 Mac 上从头试一次，看看那行字和最后的结果能不能对上。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-watch.html"><span>上一篇</span>旧消息会把移除的验证码带回手表吗？</a>
+        <a href="diary-icloud.html"><span>下一篇</span>测一次恢复，我为什么要找第三个空目录</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

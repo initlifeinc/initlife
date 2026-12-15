@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>保存密码时，我先试了一遍“取消” — InitLife</title>
+  <meta name="description" content="Android 1.0.0 发布后，我继续做注册后的密码保存。我给测试写下的第一个预期数字是 0。系统已经问过要不要保存，我也点了同意。为什么资料库里还应该是零条新增？">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/diary-android-save.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-android-save.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-android-save.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-android-save.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="保存密码时，我先试了一遍“取消” — InitLife">
+  <meta property="og:description" content="Android 1.0.0 发布后，我继续做注册后的密码保存。我给测试写下的第一个预期数字是 0。系统已经问过要不要保存，我也点了同意。为什么资料库里还应该是零条新增？">
+  <meta property="og:url" content="https://initlife.com/diary-android-save.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#android-save">← SecretBankX · 开发日记</a>
+      <h1>保存密码时，我先试了一遍“取消”</h1>
+      <div class="tag"><time datetime="2026-12-15">2026.12.15</time> · Android</div>
+      <p>Android 1.0.0 发布后，我继续做注册后的密码保存。我给测试写下的第一个预期数字是 0。系统已经问过要不要保存，我也点了同意。为什么资料库里还应该是零条新增？</p>
+      <h2>在两个确认之间停下来</h2>
+      <p>我把流程拆开走了一遍。先在测试表单填好用户名和密码，提交，接受系统的保存提示。接下来轮到 SecretBankX 请求重新解锁。这时如果我临时改变主意，退了出去，前一次点头能不能算数？</p>
+      <p>我希望在这里停得干干净净。于是给测试安排了两次提交。第一次在解锁时取消，回到主资料库核对，新增数应该是 0。第二次重新走完解锁和确认，新增数才应该变成 1。</p>
+      <h2>浏览器还多了一件要核对的事</h2>
+      <p>普通应用里，我知道自己正在哪个应用注册。换到 Chrome，眼前都是同一个浏览器，真正要记住的是刚才那个网站。我又做了一个本地测试网页，让它提交后只返回一个空白成功页。</p>
+      <p>网页空了，测试还没结束。我要回到库里把网站、用户名和原先放进去的样本逐一核对，免得新增时碰了旧记录。这套用例用的是模拟器和测试账号，换到不同厂商的手机上，系统提示怎么出现、退回后停在哪里，还要单独试。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-search.html"><span>上一篇</span>搜“163”，为什么邮箱排在第二页？</a>
+        <a href="diary-harmony-tabs.html"><span>下一篇</span>底栏左右各多出来的 7 vp</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,19 +1,82 @@
 <!doctype html>
-<html lang="zh-CN" data-title-zh="Blog — initlife" data-title-en="Blog — initlife">
+<html lang="zh-CN" data-personal-card>
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Blog — initlife</title><meta name="description" content="initlife 的产品思考、开发手记与更新。">
-  <link rel="icon" href="assets/initlife-logo.png?v=20261021-logo-size2" type="image/png"><link rel="stylesheet" href="assets/styles.css?v=20261021-logo-size2"><script src="assets/site.js?v=20261021-logo-size2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>随笔 — InitLife</title>
+  <meta name="description" content="生活随笔、工作记录与个人开发手记。">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/blog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="随笔 — InitLife">
+  <meta property="og:description" content="生活随笔、工作记录与个人开发手记。">
+  <meta property="og:url" content="https://initlife.com/blog.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header" data-header data-site-header></header>
-  <main class="blog-main shell">
-    <header class="blog-hero"><p class="eyebrow">initlife journal</p><h1 data-i18n-html="blogTitle">关于产品、隐私，<br><span>以及长期主义。</span></h1><p data-i18n="blogIntro">记录产品背后的选择、开发过程中的思考，以及我们如何把复杂问题做得更简单。</p></header>
-    <section class="post-list" aria-label="文章列表">
-      <a class="post-card post-featured" href="blog-secretbankx-local-first.html"><div class="post-visual"><img src="assets/apps/secretbankx.jpg?v=20261021" alt="SecretBankX"></div><div class="post-copy"><p class="post-meta"><span data-i18n="productThinking">产品思考</span><time datetime="2026-09-20">2026.09.20</time></p><h2 data-i18n="postTitle">为什么 SecretBankX 坚持本地优先</h2><p data-i18n="postExcerpt">密码与重要资料不应该先离开你的设备，再被承诺“我们会保护它”。从数据边界出发，谈谈 SecretBankX 的设计选择。</p><span class="read-more" data-i18n="readArticle">阅读全文 →</span></div></a>
-      <div class="post-card post-coming"><div class="post-copy"><p class="post-meta"><span data-i18n="updatesLabel">持续记录</span><span data-i18n="updatesStatus">产品随时在变</span></p><h2 data-i18n="nextPost">更多产品笔记，会跟着真实进展慢慢写下。</h2><p data-i18n="nextPostCopy">这里用于沉淀已经发生的产品选择、设计取舍与开发经验，而不是预告尚未确认的功能。</p></div></div>
-    </section>
+  <main class="frame" id="main">
+    <div class="reading">
+      <h1>随笔</h1>
+      <a class="jump" href="#diary">读六篇开发日记 ↓</a>
+      <article id="photos">
+        <span class="tag">生活随笔</span>
+        <h2>给照片留一句话</h2>
+        <p>一张晚饭的照片，手机能记住拍摄时间和地点。可那天为什么多摆了一副碗筷，只有当时在场的人知道。</p>
+        <p>如果只能在照片旁边写一句话，我想把它留给画面之外的事。比如，是谁临时决定留下来吃饭，或者那道菜为什么少放了一勺盐。几年后再看，这一句也许比整本相册的分类都有用。</p>
+      </article>
+      <article id="homepage">
+        <span class="tag">工作记录</span>
+        <h2>把文章放回首页</h2>
+        <p>原来的主页像一张名片，最醒目的地方留给了作品链接。想读我写过的东西，反倒找不到入口。</p>
+        <p>这次改版，我把文章的开头搬到了首页。读到第一段，就能决定要不要接着读。以前那篇关于 SecretBankX 的文章也留在原来的地址，旧书签依然能用。</p>
+      </article>
+      <section id="diary" aria-labelledby="diary-title">
+        <h2 id="diary-title">开发日记</h2>
+        <p class="summary">做 SecretBankX 时遇到的小问题，按代码提交日期整理。</p>
+        <a class="entry" id="search" href="diary-search.html">
+          <div><span class="tag"><time datetime="2026-12-15">2026.12.15</time> · 跨平台</span><h3>搜“163”，为什么邮箱排在第二页？</h3><p>我给 SecretBankX 的搜索功能出了一道小考题。两个资料库，四条记录，每页只准显示一条。然后搜“163”。</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry" id="android-save" href="diary-android-save.html">
+          <div><span class="tag"><time datetime="2026-12-15">2026.12.15</time> · Android</span><h3>保存密码时，我先试了一遍“取消”</h3><p>Android 1.0.0 发布后，我继续做注册后的密码保存。我给测试写下的第一个预期数字是 0。系统已经问过要不要保存，我也点了同意。为什么资料库里还应该是零条新增？</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry" id="harmony-tabs" href="diary-harmony-tabs.html">
+          <div><span class="tag"><time datetime="2026-12-15">2026.12.15</time> · 鸿蒙</span><h3>底栏左右各多出来的 7 vp</h3><p>整理鸿蒙 1.0.0（构建号 1）的打包记录时，我想起了底栏那四个标签。我把选中背景挪到最左边，再挪到最右边，胶囊两头的留白就格外显眼。上下看着挺合适，左右却像缩进去了一截。</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry" id="watch" href="diary-watch.html">
+          <div><span class="tag"><time datetime="2026-12-13">2026.12.13</time> · Apple Watch</span><h3>旧消息会把移除的验证码带回手表吗？</h3><p>写 Apple Watch 版的动态验证码时，我给自己出了道题。手机先发一份清单，随后又撤掉其中一个账号。如果手表先收到撤销消息，后收到清单，该听谁的？</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry" id="mac-unlock" href="diary-mac-unlock.html">
+          <div><span class="tag"><time datetime="2026-12-13">2026.12.13</time> · macOS</span><h3>没有 Touch ID 的 Mac，解锁按钮写什么？</h3><p>这周做手表相关的功能，顺手碰到了 Mac 版的一行小字。假如一台 Mac 用不了指纹，却可以借助手表确认身份，设置里还应该写“使用 Touch ID”吗？</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry" id="icloud" href="diary-icloud.html">
+          <div><span class="tag"><time datetime="2026-12-10">2026.12.10</time> · iOS · iCloud</span><h3>测一次恢复，我为什么要找第三个空目录</h3><p>排查 iPhone 上的 iCloud 恢复问题时，我在测试里给一条账号记录改了备注。最后决定这次恢复算不算成功的，就是那几个字。</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+      <article id="local-first">
+        <span class="tag">开发手记</span>
+        <h2>为什么 SecretBankX 坚持本地优先</h2>
+        <p>做 SecretBankX 时，我想先回答一个问题。如果这会儿没有网络，我还能打开刚刚保存的资料吗？</p>
+        <a href="blog-secretbankx-local-first.html">阅读全文 →</a>
+      </article>
+    </div>
   </main>
-  <footer class="site-footer compact-footer"><div class="shell footer-bottom"><p>© <span data-year>2026</span> InitLife</p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a><a href="index.html" data-i18n="backHome">返回首页 →</a></div></footer>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>
