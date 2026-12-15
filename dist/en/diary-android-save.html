@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The first thing I tried was Cancel — InitLife</title>
+  <meta name="description" content="After the Android 1.0.0 release I kept working on registration. My first expected count for Android password saving was zero new records. I’d already said yes to the system prompt. Why should the vault still be unchanged?">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/en/diary-android-save.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-android-save.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-android-save.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-android-save.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The first thing I tried was Cancel — InitLife">
+  <meta property="og:description" content="After the Android 1.0.0 release I kept working on registration. My first expected count for Android password saving was zero new records. I’d already said yes to the system prompt. Why should the vault still be unchanged?">
+  <meta property="og:url" content="https://initlife.com/en/diary-android-save.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#android-save">← SecretBankX · Dev diary</a>
+      <h1>The first thing I tried was Cancel</h1>
+      <div class="tag"><time datetime="2026-12-15">2026.12.15</time> · Android</div>
+      <p>After the Android 1.0.0 release I kept working on registration. My first expected count for Android password saving was zero new records. I’d already said yes to the system prompt. Why should the vault still be unchanged?</p>
+      <h2>Stopping between two decisions</h2>
+      <p>I filled in a test registration form, submitted it and accepted Android’s save prompt. Next, SecretBankX asked me to unlock again. If I changed my mind and backed out here, how far should that first yes take me?</p>
+      <p>I wanted a clean exit. In the first run I cancel at unlock and expect zero additions in the primary vault. In a fresh run I unlock and confirm the save. Only then should the count reach one.</p>
+      <h2>One more check for the browser</h2>
+      <p>In a native app I know which app I’m registering with. In Chrome the browser stays the same while the site changes. I made a local registration page that returns an empty success page after submission.</p>
+      <p>Once the page goes blank, I read back the site, the username and the original sample account to check that the save left it intact. These cases use an emulator and test accounts. I still need to check how different phones present the prompt and where they return after cancellation.</p>
+      <nav class="adjacent" aria-label="Dev diary">
+        <a href="diary-search.html"><span>Previous</span>Why was my mailbox on page two?</a>
+        <a href="diary-harmony-tabs.html"><span>Next</span>The extra 7 vp on each side</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

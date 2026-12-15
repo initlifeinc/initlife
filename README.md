@@ -16,7 +16,7 @@ Linear 项目：[initlife 官网](https://linear.app/secretbankx/project/initlif
 
 ## 三个站点
 
-- `dist/`：个人数字名片，发布到 `https://initlife.com/`，中文 `/`、英文 `/en/`。
+- `dist/`：个人生活与工作手记，发布到 `https://initlife.com/`，中文 `/`、英文 `/en/`。
 - `app-website/`：产品展示站 Git submodule，远程 `git@github.com:initlifeinc/app-website.git`，GitHub Pages 从该仓库 `main` 根目录发布到 `https://app.initlife.com/`。
 - `secretbankx-website/`：SecretBankX 官网 Git submodule，远程 `git@github.com:initlifeinc/secretbankx-website.git`，GitHub Pages 从该仓库 `main` 根目录发布到 `https://secretbankx.initlife.com/`；保留独立的中英文页面、构建脚本与提交历史。
 
@@ -28,7 +28,7 @@ Linear 项目：[initlife 官网](https://linear.app/secretbankx/project/initlif
 python3 -m http.server 4173 --directory dist
 ```
 
-中文首页位于 `/`，英文首页位于 `/en/`。页头语言菜单会切换到对应地址，并保留“关于”或“记录”的锚点位置。
+中文首页位于 `/`，英文首页位于 `/en/`。随笔列表位于 `/blog.html` 和 `/en/blog.html`。首页、列表与文章的语言链接保留当前锚点。
 
 预览子站：
 

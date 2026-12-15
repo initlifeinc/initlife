@@ -1,3 +1,9 @@
+# 主站版本切换（2026-12-15）
+
+主站以 main 的 dist 发布。原名片站保留在 codex/homepage-20261021（352c49c）。只向独立 release 上传对应提交的 dist 内容。两个子站仍独立发布。
+
+在仓库根目录执行 `./ops/activate-release.sh 352c49c` 可将全站切回原名片。执行 `./ops/activate-release.sh origin/main` 可切至已部署的主线版本。也可直接传入已部署的提交号。先确认目标提交已经完整上传，远端保留旧目录。脚本检查必需文件和 Nginx 配置后原子切换 current，所有访客同步生效。切换后核对 HTTPS 首页、英文页、随笔和静态资源。下文为历史发布记录。
+
 # 当前发布结构（2026-10-21）
 
 - 个人站：`initlife.com`，`main` 分支 `dist/`，阿里云 Nginx 静态托管，原子发布目录 `/root/workspace/initlife_website/releases/<short-sha>`，切换 `current`。

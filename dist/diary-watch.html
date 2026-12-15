@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>旧消息会把移除的验证码带回手表吗？ — InitLife</title>
+  <meta name="description" content="写 Apple Watch 版的动态验证码时，我给自己出了道题。手机先发一份清单，随后又撤掉其中一个账号。如果手表先收到撤销消息，后收到清单，该听谁的？">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/diary-watch.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-watch.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-watch.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-watch.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="旧消息会把移除的验证码带回手表吗？ — InitLife">
+  <meta property="og:description" content="写 Apple Watch 版的动态验证码时，我给自己出了道题。手机先发一份清单，随后又撤掉其中一个账号。如果手表先收到撤销消息，后收到清单，该听谁的？">
+  <meta property="og:url" content="https://initlife.com/diary-watch.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#watch">← SecretBankX · 开发日记</a>
+      <h1>旧消息会把移除的验证码带回手表吗？</h1>
+      <div class="tag"><time datetime="2026-12-13">2026.12.13</time> · Apple Watch</div>
+      <p>写 Apple Watch 版的动态验证码时，我给自己出了道题。手机先发一份清单，随后又撤掉其中一个账号。如果手表先收到撤销消息，后收到清单，该听谁的？</p>
+      <h2>把两条消息倒过来</h2>
+      <p>假设我准备出差，只想在手表上留两个常用账号。刚选完甲和乙，又觉得乙用不上，顺手把它取消了。手机上最后只勾着甲。这时候哪怕最早那张清单刚刚才传到，里面的乙也早就过期了。</p>
+      <p>如果手表收到一张清单就整张替换，乙会悄悄回来。更容易漏掉的情形是，撤销到达时，手表上压根还没有乙可以删。</p>
+      <h2>删掉以后还得记住什么</h2>
+      <p>所以我给手表端留了一份撤销记录。旧清单迟到时，可以拿授权版本对照一下。测试里我故意先送达撤销，再把旧清单塞进去，最后检查乙有没有重新出现。这条乱序测试跑过了。</p>
+      <p>还有一道变体。甲和乙先后被移除，两条撤销也可能倒着来。只记住“最新的一条”就可能漏掉另一个账号。我给它单独写了用例。至于手表离线多久才会收到消息，还得拿配对设备实际走一遍。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-harmony-tabs.html"><span>上一篇</span>底栏左右各多出来的 7 vp</a>
+        <a href="diary-mac-unlock.html"><span>下一篇</span>没有 Touch ID 的 Mac，解锁按钮写什么？</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

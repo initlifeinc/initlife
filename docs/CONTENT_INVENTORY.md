@@ -87,3 +87,17 @@
 - 截图来源：该仓库的 `evidence/native-assets.json`、`assets/app-mac-apple-light.webp` 和 `assets/app-iphone-home-light.webp`。2026-10-21 的原生 macOS App 与 iPhone 模拟器捕获，六条合成演示账号，密码遮蔽，无生产数据。
 - 发布衍生图：`dist/assets/screens/secretbankx-mac.jpg`（1440 × 984）、`secretbankx-iphone.jpg`（640 × 1391），JPEG 质量 90，仅缩放与编码。原生界面未重绘；窗口及设备展示使用 CSS 排版。App 图标取自同源 `assets/app-icon.png`，保持 256 × 256，更新到现有 JPEG 路径。
 - 移除了三张不再引用的旧 iPhone 截图；原始大图不复制进 `dist/`。
+
+## 2026-12-15 个人站内容复核
+
+基于 b98874d 的 dist 工作区，审查上限 10 轮。仅核验本地静态页面，未发布。新增的照片随笔为代拟稿。
+
+- R1（16:32:59–16:33:27，28 秒）检查完整页面、公共导航、旧文和英文路由。新增 1 项，切换语言丢失随笔锚点，待修复 1 项。隐私和条款页各有两处标志，已确认图片数量断言误报。[导航](../dist/assets/site.js) · [随笔](../dist/blog.html)
+- R2（16:33:27–16:34:00，33 秒）修复语言链接并纠正测试断言。新增 0 项，未决技术问题 0 项。Chromium 经本地 HTTP 检查 320、390、768、1440 px 下的 9 页，资源加载、横向溢出、备案入口、文章跳转和双语锚点断言通过。8 条站点地图路径及 git diff --check 通过。[本次临时验证脚本](file:///tmp/initlife-check/test.cjs) · [站点地图](../dist/sitemap.xml)
+
+## 2026-12-15 追加开发日记
+
+以 SecretBankX 研发提交日期标注日记，不代表发布日期。检索排序依据 1fe823340，Android 依据 7760dde68、4e99fddd1，鸿蒙依据 76d8dcad4、3f6b8b98c，手表和 Mac 依据 bb061e255，iCloud 依据 0888d271a。仅引用已有测试记录，本次未重跑客户端验收。
+
+- R3（17:14:52–17:15:33，41 秒）b98874d 工作区新增六篇双语文章及目录。发现 1 处标题可能把手表乱序测试写成实发故障，改为条件提问，未决 0 项。补充版本信息并核对 [中英文索引](../dist/sitemap.xml) 和 [手表文章](../dist/diary-watch.html)。Chromium 四种宽度下 20 条路径通过。
+- R4（17:15:33–17:15:51，18 秒）同一工作区核对构建号、日期含义与首页摘要，新增 0 项，未决 0 项。[目录](../dist/blog.html#diary) 和 [临时验证脚本](file:///tmp/initlife-check/diary.cjs) 覆盖 320、390、768、1440 px 下双语目录、前后篇、切换语言、返回锚点、图片、备案入口、页面宽度和 canonical。复测及 git diff --check 通过。

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>搜“163”，为什么邮箱排在第二页？ — InitLife</title>
+  <meta name="description" content="我给 SecretBankX 的搜索功能出了一道小考题。两个资料库，四条记录，每页只准显示一条。然后搜“163”。">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="canonical" href="https://initlife.com/diary-search.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-search.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-search.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-search.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="搜“163”，为什么邮箱排在第二页？ — InitLife">
+  <meta property="og:description" content="我给 SecretBankX 的搜索功能出了一道小考题。两个资料库，四条记录，每页只准显示一条。然后搜“163”。">
+  <meta property="og:url" content="https://initlife.com/diary-search.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-diary">
+  <script src="/assets/site.js?v=20261215-journal" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#search">← SecretBankX · 开发日记</a>
+      <h1>搜“163”，为什么邮箱排在第二页？</h1>
+      <div class="tag"><time datetime="2026-12-15">2026.12.15</time> · 跨平台</div>
+      <p>我给 SecretBankX 的搜索功能出了一道小考题。两个资料库，四条记录，每页只准显示一条。然后搜“163”。</p>
+      <h2>排在前面的陌生网站</h2>
+      <p>一条记录就叫“网易163邮箱”。另一条叫“网站abc”，只是注册时用了一个以 @163.com 结尾的邮箱。偏偏我刚改过后者的资料。按最近修改时间排，网站就挤到了邮箱前面。</p>
+      <p>这两条都该搜得到。可如果我记得自己起的名字，还得翻过一堆用这个邮箱注册的网站，给账号起名字就没什么用了。</p>
+      <h2>每页只有一条，界面就没法帮忙了</h2>
+      <p>假如数据库先交给界面十条记录，界面还能把其中最像的那条提上来。要是邮箱恰好排第十一呢？所以我把排序往前挪，查的时候先看名称，再看描述，然后才是其他字段。同一档里，最近改过的排前面。</p>
+      <p>我接着在第二个库里加了“工作邮箱”，描述里写着“联系163客服”，再加一条网址里有 163 的记录。两个库合并时也要沿用同一套顺序。最后把一页页读出来的名字连起来，和一次取完的名单逐个比对。</p>
+      <p>这个测试里，我最在意的是第二名。它应该是刚加的工作邮箱。只有第一名对了，还看不出跨库合并时有没有把顺序弄乱。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-android-save.html"><span>下一篇</span>保存密码时，我先试了一遍“取消”</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

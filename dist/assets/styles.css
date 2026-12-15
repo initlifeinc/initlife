@@ -37,3 +37,5 @@
 .footer-bottom>p,.footer-bottom>a{white-space:nowrap}.footer-bottom a{ text-underline-offset:4px}.footer-bottom a:hover{color:#fff;text-decoration:underline}.footer-bottom a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 
 @media(max-width:560px){.brand{gap:8px;font-size:19px}.brand-mark{width:24px;height:24px}}
+
+.nav-wrap nav{display:flex;gap:1em;font-size:14px}
