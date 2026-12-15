@@ -1,4 +1,6 @@
-# initlife 官网
+# InitLife 名片版
+
+本分支 codex/card 维护名片版 dist。手记版在 main 独立开发，原版快照保留在 codex/homepage-20261021。请从主线执行[双版本发布流程](https://github.com/initlifeinc/initlife/blob/main/docs/DEPLOYMENT.md)，按需移植单独的公共修复。以下文档保留名片版原始说明。
 
 initlife 品牌官网源码与部署文档。网站为无构建依赖的纯静态 HTML/CSS/JavaScript，生产环境由 Nginx 提供服务。
 
