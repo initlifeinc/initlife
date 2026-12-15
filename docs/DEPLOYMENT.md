@@ -1,10 +1,46 @@
-# 主站版本切换（2026-12-15）
+# 主站双版本维护与发布
 
-主站以 main 的 dist 发布。原名片站保留在 codex/homepage-20261021（352c49c）。只向独立 release 上传对应提交的 dist 内容。两个子站仍独立发布。
+| 版本 | 开发分支 | 部署名称 | 初始可回滚版本 |
+| --- | --- | --- | --- |
+| 个人手记 | `main` | `journal` | `758bcf3` |
+| 原版名片 | `codex/card` | `card` | `352c49c` |
 
-在仓库根目录执行 `./ops/activate-release.sh 352c49c` 可将全站切回原名片。执行 `./ops/activate-release.sh origin/main` 可切至已部署的主线版本。也可直接传入已部署的提交号。先确认目标提交已经完整上传，远端保留旧目录。脚本检查必需文件和 Nginx 配置后原子切换 current，所有访客同步生效。切换后核对 HTTPS 首页、英文页、随笔和静态资源。下文为历史发布记录。
+`codex/homepage-20261021` 留作原名片快照。两个开发分支分别维护各自的 `dist/`，共用一个生产域名，同一时间全站只有一个生效版本。两个产品子站独立发布。
 
-# 当前发布结构（2026-10-21）
+## 分开迭代
+
+- 在对应分支上修改和测试。可用两个独立克隆分别预览，避免切分支时影响本地子模块。旧分支基于 352c49c，早于 SecretBankX 子模块接入。
+- 首页、文章、样式与导航按版本维护。备案、公共资源或兼容性修复单独提交，在另一分支用 `git cherry-pick -x <提交号>` 按需移植，再核对两边的路径与交互。避免把整个分支合并到另一版。
+- 为改动的 CSS、JS 和图片更新引用版本或文件名。两个版本共用域名，浏览器可能保留上次访问的资源。
+- 发布工具和版本表只在主线维护。在主线克隆中运行以下命令，不必切换工作区。先推送目标分支，再执行 `git fetch origin`。
+
+## 准备新版本
+
+以名片版为例，手记版改用 `origin/main`。先确认提交和差异，按该提交的 dist 发布。纯文档、工具或子模块变更无需重新发布。
+
+```sh
+git log -1 --oneline origin/codex/card
+./ops/stage-release.sh origin/codex/card
+```
+
+脚本只上传指定提交中的 dist，先在临时目录解包并校验，通过后生成独立的 releases 目录。已存在的版本不会被覆盖，current 保持原样。记下打印的版本号。已有版本可直接使用。
+
+## 全站切换与回滚
+
+先记下当前版本。新版本首次上线执行 `./ops/activate-release.sh <版本号>`，检查 `nginx -t`、线上中英文首页、随笔、文章、备案链接、静态资源和深层 404。测试通过后，在主线 [版本表](../ops/releases.conf) 只更新对应一行并提交。失败时按原版本号切回。切勿用尚未部署的分支最新提交替代已验证的版本号。
+
+日常切换时在主线使用以下命令之一。切换前拉取最新版本表，确认目标已部署。切换不会修改 Nginx 配置。
+
+```sh
+./ops/activate-release.sh journal
+./ops/activate-release.sh card
+```
+
+回滚到指定版本可直接传入提交号。服务器目录为 `root@aliyun_server:/root/workspace/initlife_website/releases/<short-sha>`，`current` 通过相对符号链接原子切换。保留旧目录，尤其是版本表和回滚记录引用的目录。
+
+---
+
+# 历史发布结构（2026-10-21）
 
 - 个人站：`initlife.com`，`main` 分支 `dist/`，阿里云 Nginx 静态托管，原子发布目录 `/root/workspace/initlife_website/releases/<short-sha>`，切换 `current`。
 - 产品站：`app.initlife.com`，独立仓库 `initlifeinc/app-website` 的 `main` 根目录，经 GitHub Pages 发布；DNS `app` CNAME 指向 `initlifeinc.github.io`。CNAME 指向账号域名，不包含仓库路径。

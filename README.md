@@ -2,7 +2,7 @@
 
 initlife 品牌官网源码与部署文档。网站为无构建依赖的纯静态 HTML/CSS/JavaScript，生产环境由 Nginx 提供服务。
 
-计划使用的 GitHub 仓库：<https://github.com/initlifeinc/initlife>
+GitHub 仓库：<https://github.com/initlifeinc/initlife>
 
 ## 项目文档
 
@@ -13,6 +13,10 @@ initlife 品牌官网源码与部署文档。网站为无构建依赖的纯静�
 Linear 项目：[initlife 官网](https://linear.app/secretbankx/project/initlife-%E5%AE%98%E7%BD%91-aa980e8afd7d)
 
 > 本仓库及未来发布的网站均按公开环境管理。禁止提交密码、API Key、访问令牌、证书、私钥、个人隐私或其他敏感信息。
+
+## 主站双版本维护
+
+手记版在 `main` 开发，名片版在 `codex/card` 开发。`codex/homepage-20261021` 保留原版快照。两个版本分别维护各自的 `dist/`，共用主线的 [发布流程](docs/DEPLOYMENT.md) 和 [已部署版本表](ops/releases.conf)。切换作用于整个主站，提交代码不会自动切换线上版本。
 
 ## 三个站点
 
