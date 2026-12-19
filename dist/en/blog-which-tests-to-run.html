@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>One file changed. Should I run 33 tests or 176? — InitLife</title>
-  <meta name="description" content="My agent knew how to run a test. Why did I keep making it rediscover which tests belonged together?">
+  <title>Ask your coding agent one more question. How can we catch this automatically next time? — InitLife</title>
+  <meta name="description" content="Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?">
   <meta name="theme-color" content="#fcfcfa">
   <link rel="canonical" href="https://initlife.com/en/blog-which-tests-to-run.html">
   <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-which-tests-to-run.html">
   <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-which-tests-to-run.html">
   <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-which-tests-to-run.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="One file changed. Should I run 33 tests or 176? — InitLife">
-  <meta property="og:description" content="My agent knew how to run a test. Why did I keep making it rediscover which tests belonged together?">
+  <meta property="og:title" content="Ask your coding agent one more question. How can we catch this automatically next time? — InitLife">
+  <meta property="og:description" content="Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?">
   <meta property="og:url" content="https://initlife.com/en/blog-which-tests-to-run.html">
   <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
   <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
@@ -24,26 +24,23 @@
   <main class="frame" id="main">
     <article class="reading">
       <a href="blog.html#which-tests-to-run">← Archive</a>
-      <h1>One file changed. Should I run 33 tests or 176?</h1>
+      <h1>Ask your coding agent one more question. How can we catch this automatically next time?</h1>
       <div class="tag"><time datetime="2026-12-20">2026.12.20</time> · Work</div>
-      <p>I gave my project’s self-check tool two inputs, one at a time. First, the path to the script that runs a command and records its output. Then the path to the script that decides whether the source has changed since the last build.</p>
-      <p>The first input selected 33 tests. The second selected all 176.</p>
-      <p>I tried this because I kept asking my coding agent to make that decision from scratch.</p>
-      <h2>A question my 1,273-line testing guide left open</h2>
-      <p>I call the instructions, scripts and acceptance rules around my coding agent the harness. The old testing guide alone ran to 1,273 lines. It covered choosing a device, running unit tests and investigating failures.</p>
-      <p>Here’s the question I still had to answer. If I only change the command runner, why should I also run the tests for the reporting tool?</p>
-      <p>While working on the harness, I ran three tests through a new Python launcher. The log said it had run three tests. The last line read “OK.”</p>
-      <p>The report classified the run as an ordinary command. The reporting tool didn’t recognize the launcher, so it recorded no test counts. I fixed the detection rule and repeated the run. Only then did the report show three passes.</p>
-      <p>I’ll remember to check the report next time. But a fresh agent has to look up the rules, trace the call chain and locate the relevant tests. I’d carefully saved the commands and left the connection between them for someone else to rediscover.</p>
-      <h2>Keeping the reason for a test</h2>
-      <p>Here’s the rule I wanted to keep. When the runner changes, check that the command runs and that the report records the right test type and pass and failure counts. Then give it an empty directory and make sure zero tests can’t earn a pass.</p>
-      <p>That’s what I mean by mapping changes to tests. Between a file and a test lies a question worth writing down. What behavior somewhere else could change as a result of this edit?</p>
-      <p>Once that relationship is clear, a script can put the reporting tests on the list whenever the runner changes. That leaves room in the agent’s context for questions specific to this edit, like whether a new launcher changes the arguments a script receives.</p>
-      <h2>When every test belongs on the list</h2>
-      <p>The second script helps decide whether I can reuse a previous build. An early version missed a class of bridge files that went into the binary. I edited one in a temporary repository and the source fingerprint stayed exactly the same. Running the old binary again would tell me very little about the edit.</p>
-      <p>For this experiment, I fed the selection rules one file path at a time. I ran the two groups picked for the command runner and all 33 tests passed. The shared fingerprint script selected all seven groups. The full local check passed all 176. These are tests of the harness itself. Individual tests vary in cost, so the counts alone can’t tell me how much time I saved.</p>
-      <p>I’d like to extend this to product code. A change to search ranking should bring up a test for a good match getting pushed off the first page. If the change also affects who can see a record, I need to look beyond that list and check access rules too.</p>
-      <p>Next time I tidy up the context I give an agent, I’ll look through the last review for the words “Good thing we checked.” If the reason still holds, I want that check to show up on its own next time.</p>
+      <p><strong>“Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?”</strong></p>
+      <p>I’d use this prompt at the end of a code review. Every good judgment call we make today has a chance to make the next change cheaper.</p>
+      <h2>Why ask about next time?</h2>
+      <p>I wrote a 1,273-line testing guide full of commands my agent could run. Each new session still had to read the guide, trace calls and hunt for test targets to figure out which commands belonged together.</p>
+      <p>The part that kept getting lost was the moment in a review when someone said, “Good thing we checked.”</p>
+      <p>Once, I changed how I launched tests. The terminal said three tests had run and ended with “OK.” The report treated the run as an ordinary command and recorded no count. After I fixed the detection rule, the same launcher produced a report showing three passes.</p>
+      <h2>Give the check a trigger</h2>
+      <p>“Remember to read the report” still requires someone to remember. Here’s the rule I’d want from my agent.</p>
+      <p><strong>When the test runner changes, run the reporting tests too. Use a suite with three known passing tests. Verify that the report recognizes the test type and records three passes.</strong></p>
+      <p>The reason ties the change to the check. The runner can exit successfully while the report loses the results.</p>
+      <h2>What the next session can skip</h2>
+      <p>I gave the harness two file paths, one at a time, to simulate two single-file edits. The log runner selected two groups, execution and reporting, with 33 tests. The script that detects source changes selected all seven groups, or 176 tests. If that script misses a source file, I could spend the day testing yesterday’s build.</p>
+      <p>Both sets passed locally. This experiment covered the harness itself. The next agent can start with the two relevant groups already selected. I haven’t measured the time saved.</p>
+      <p>I’d finish with a second prompt to keep the guide from growing with every review.</p>
+      <p><strong>“Look for an existing rule first. If a script can select the check, add the trigger there. If you can reproduce the failure reliably, add a regression test. Where judgment is still needed, record when the rule applies and when it doesn’t.”</strong></p>
     </article>
   </main>
   <footer class="card-footer frame">
