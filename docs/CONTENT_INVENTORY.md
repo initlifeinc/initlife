@@ -110,3 +110,7 @@
 ## 双版本维护核验
 
 - R8（17:34:34–17:35:35，61 秒）基于 758bcf3 和 352c49c。新增 1 项，主线提交与已部署目录可能不一致，已改为 [版本表](../ops/releases.conf) 记录已部署版本，未决 0 项。将 [上传脚本](../ops/stage-release.sh) 与 [切换脚本](../ops/activate-release.sh) 的根路径替换为服务器测试目录，两个 tar 包校验、重复上传拒绝、card 和 journal 切换、首页 SHA-256 与 Git 比对、nginx -t 均通过，生产 current 保持 758bcf3。
+
+## 名片与博客并存
+
+- R9（02:17:39–02:20:05，146 秒）[名片版 57ba495](https://github.com/initlifeinc/initlife/commit/57ba495) 对比 352c49c 和手记版 758bcf3。新增 1 项，直接回退会丢失手记版新增文章路由，已在名片分支保留 24 条路径并新增两种语言的博客列表，未决 0 项。同步重跑无差异。Chromium 本地六种宽度和公网 390、1440 px 验证 26 条路径、[首页](https://initlife.com/)、[博客分类](https://initlife.com/journal.html#diary)、[归档](https://initlife.com/blog.html)、旧锚点、语言切换及文章返回。47 个公网文件与发布包一致，含深层 404，nginx -t 通过。
