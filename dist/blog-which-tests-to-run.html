@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>改了一个文件，该跑 33 项测试，还是 176 项？ — InitLife</title>
+  <meta name="description" content="命令都写进了项目，为什么每换一个会话，AI 还得重新找一遍哪些测试该一起跑？">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-which-tests-to-run.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="改了一个文件，该跑 33 项测试，还是 176 项？ — InitLife">
+  <meta property="og:description" content="命令都写进了项目，为什么每换一个会话，AI 还得重新找一遍哪些测试该一起跑？">
+  <meta property="og:url" content="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#which-tests-to-run">← 文章归档</a>
+      <h1>改了一个文件，该跑 33 项测试，还是 176 项？</h1>
+      <div class="tag"><time datetime="2026-12-20">2026.12.20</time> · 工作记录</div>
+      <p>我给项目里的自检工具出了两道题。第一道只改记录测试日志的脚本。第二道也只改一个文件，负责判断代码自上次构建以来有没有变过。</p>
+      <p>第一道选出了 33 项测试。第二道，176 项，全选。</p>
+      <p>我把这两道题写下来，是因为以前每次改完代码，我都让 AI 从头做一遍这样的判断。</p>
+      <h2>1,273 行里缺了哪一句</h2>
+      <p>我把给编程 Agent 用的指令、脚本和验收规则合在一起，叫作 Harness。整理旧版时，光测试规范就有 1,273 行。怎么选设备、怎么跑单测、怎么查失败，里面都写了。</p>
+      <p>可我只改了记录日志的脚本，为什么还得去测生成验收报告的那段代码？</p>
+      <p>这次整理时就碰到一个例子。我用新的 Python 入口跑了三项测试。日志里写着 3 项，最后一行是 OK。打开报告，这次运行被归到了“普通命令”里。负责统计结果的程序没认出新入口，三项成绩一项也没记上。修了识别规则，用同一个入口再跑，报告才记下 3 项通过。</p>
+      <p>知道这件事以后，下次改启动命令，我自然会去看报告。可下一轮接手的 Agent 呢？它得读规范、沿着调用关系找到统计程序，再从测试目录里找出对应的用例。我把命令保存得很仔细，却让每个接手的人重新发现命令之间的关系。</p>
+      <h2>把上一次的判断留下来</h2>
+      <p>我现在会多写一句。改了运行器，除了检查命令能不能执行，还要核对报告里的测试类型、通过数和失败数。再故意给它一个空目录，看看零项测试会不会被算成通过。</p>
+      <p>我把这叫作“变更范围与验证范围的映射”。中间有个很容易省略的问题。改了这里，别处的什么行为可能跟着变？</p>
+      <p>想明白这一点，就能把稳定的关系交给脚本。日志运行器一变，报告那组测试就自动出现在清单里。下一轮 Agent 可以把上下文留给这次改动独有的问题，比如新入口会不会改变脚本收到的参数。</p>
+      <p>第二道题为什么全选？判断源码有没有变化的公共脚本，决定了上次编出来的东西今天还能不能用。旧版就漏掉过一类参与编译的桥接文件。我在临时仓库里改了它，代码已经变了，工具算出来的指纹却纹丝不动。拿着旧程序再测一遍，结果再漂亮也回答不了这次修改有没有生效。</p>
+      <h2>全选也要有理由</h2>
+      <p>这次我分别把两条文件路径交给选择规则。日志运行器选中了运行和报告两组，我把这 33 项实际跑了一遍。公共脚本选中了全部七组，完整自检的 176 项也都通过了。两次都是本地验证，范围只到这套工具本身。用例有快有慢，单看项数算不出省了多少时间。</p>
+      <p>下一步，我想把同样的做法用到产品代码上。比如改搜索排序，就把“翻页后有没有漏掉本该排在前面的记录”带进验证清单。要是这次还改了资料的可见范围，原来的清单就不够了，得另外查谁能看见哪些结果。</p>
+      <p>以后整理上下文，我会先翻上次的审查记录，找那句“幸好又查了一下”。如果理由下次还成立，就让它在同类改动出现时，自己回到清单里。</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
