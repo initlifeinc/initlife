@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why I needed a third empty folder to test recovery — InitLife</title>
+  <meta name="description" content="While investigating iCloud recovery on iPhone, I edited one note on a test account. Those few words became the deciding check for the restore.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/diary-icloud.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-icloud.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-icloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-icloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why I needed a third empty folder to test recovery — InitLife">
+  <meta property="og:description" content="While investigating iCloud recovery on iPhone, I edited one note on a test account. Those few words became the deciding check for the restore.">
+  <meta property="og:url" content="https://initlife.com/en/diary-icloud.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#icloud">← SecretBankX · Dev diary</a>
+      <h1>Why I needed a third empty folder to test recovery</h1>
+      <div class="tag"><time datetime="2026-12-10">2026.12.10</time> · iOS · iCloud</div>
+      <p>While investigating iCloud recovery on iPhone, I edited one note on a test account. Those few words became the deciding check for the restore.</p>
+      <h2>An edit needs an original</h2>
+      <p>I created an account, synced it, changed the note and synced again. Then I made the test file listing omit the original creation. The recovery code could see an instruction to change a note without finding the account it belonged to.</p>
+      <p>This was a deliberately incomplete listing. The error on the phone alone couldn’t tell me what iCloud had returned. What I could specify was the outcome. Stop here and leave no apparently usable new date in the recovery list.</p>
+      <h2>Opening it somewhere clean</h2>
+      <p>A fresh snapshot after a complete sync can cover that missing history. I then verify the recovery point again. Opening the original working folder would prove very little, since it already contained the edited note.</p>
+      <p>So I started from the recovery point in a third, empty folder, signed in and searched for the account. I wanted exactly one result, with the note matching the second edit word for word.</p>
+      <p>A separate set of nine core tests covering recovery points, cold restores and download readiness passed. The error on the live iCloud account still needs investigation. Next time I see “Restore complete,” I know exactly where to look for evidence.</p>
+      <nav class="adjacent" aria-label="Dev diary">
+        <a href="diary-mac-unlock.html"><span>Previous</span>What should the button say on a Mac without Touch ID?</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

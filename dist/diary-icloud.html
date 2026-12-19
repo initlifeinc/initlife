@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>测一次恢复，我为什么要找第三个空目录 — InitLife</title>
+  <meta name="description" content="排查 iPhone 上的 iCloud 恢复问题时，我在测试里给一条账号记录改了备注。最后决定这次恢复算不算成功的，就是那几个字。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/diary-icloud.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-icloud.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-icloud.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-icloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="测一次恢复，我为什么要找第三个空目录 — InitLife">
+  <meta property="og:description" content="排查 iPhone 上的 iCloud 恢复问题时，我在测试里给一条账号记录改了备注。最后决定这次恢复算不算成功的，就是那几个字。">
+  <meta property="og:url" content="https://initlife.com/diary-icloud.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#icloud">← SecretBankX · 开发日记</a>
+      <h1>测一次恢复，我为什么要找第三个空目录</h1>
+      <div class="tag"><time datetime="2026-12-10">2026.12.10</time> · iOS · iCloud</div>
+      <p>排查 iPhone 上的 iCloud 恢复问题时，我在测试里给一条账号记录改了备注。最后决定这次恢复算不算成功的，就是那几个字。</p>
+      <h2>先有账号，才有那次修改</h2>
+      <p>我先建了一条账号，等它同步，再改备注，接着又同步一次。接下来故意让测试里的文件列表漏掉第一次创建的记录。这样一来，恢复程序看得见“把备注改成这句话”，却找不到当初要改的对象。</p>
+      <p>这一步模拟的是一种可能的情况。只凭手机上那条报错，我还没法断定 iCloud 当时究竟返回了什么。能确定的是，少了这一步，程序应该停下来，恢复列表里也不该多出一个看似可用的日期。</p>
+      <h2>换个干净的地方再打开</h2>
+      <p>等一次完整同步生成新的快照，再重新验证，刚才缺的那段历史就有机会由快照补齐。到这里，原来的工作目录里本来就有那条备注，打开看一眼实在没什么说服力。</p>
+      <p>于是我另外开了第三个空目录，从恢复点重新开始，登录，搜索那条账号。结果必须恰好有一条，备注还得和第二次同步前写下的一字不差。</p>
+      <p>另外一组覆盖恢复点、冷恢复和下载状态的九项核心测试也都通过了。回到真实的 iCloud 环境，我还得继续跟那条报错。至少下次再看见“恢复成功”，我知道还要去哪里找证据了。</p>
+      <nav class="adjacent" aria-label="开发日记">
+        <a href="diary-mac-unlock.html"><span>上一篇</span>没有 Touch ID 的 Mac，解锁按钮写什么？</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

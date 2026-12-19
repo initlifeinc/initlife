@@ -1,6 +1,20 @@
 # InitLife 名片版
 
-本分支 codex/card 维护名片版 dist。手记版在 main 独立开发，原版快照保留在 codex/homepage-20261021。请从主线执行[双版本发布流程](https://github.com/initlifeinc/initlife/blob/main/docs/DEPLOYMENT.md)，按需移植单独的公共修复。以下文档保留名片版原始说明。
+本分支 codex/card 维护名片版 dist。手记版在 main 独立开发，原版快照保留在 codex/homepage-20261021。请从主线执行[双版本发布流程](https://github.com/initlifeinc/initlife/blob/main/docs/DEPLOYMENT.md)，按需移植单独的公共修复。原始快照保留名片版原始说明。
+
+## 博客更新
+
+名片使用 `index.html` 和 `assets/home.css`。导航由 `assets/site.js` 统一提供。中英文博客列表使用 `journal.html`，月度归档继续使用 `blog.html`，原有文章路径保持不变。
+
+在主线维护文章、首页列表、归档和 sitemap 后，在干净的本分支克隆中执行以下命令。
+
+```sh
+git fetch origin
+python3 ops/sync-blog.py origin/main
+git status --short
+```
+
+脚本从指定提交读取中英文内容、博客样式和插画。新增图片、删除的旧文件与公共脚本改动请单独核对。检查两种语言的列表、分类、文章和返回链接后提交并推送本分支。再从主线执行发布脚本。
 
 initlife 品牌官网源码与部署文档。网站为无构建依赖的纯静态 HTML/CSS/JavaScript，生产环境由 Nginx 提供服务。
 

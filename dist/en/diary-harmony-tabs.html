@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The extra 7 vp on each side — InitLife</title>
+  <meta name="description" content="Putting together the notes for HarmonyOS 1.0.0 build 1 reminded me of the four tabs at the bottom of the screen. Moving the selection from the far left to the far right made the empty space at the ends hard to ignore. The capsule looked fine vertically and oddly narrow horizontally.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-harmony-tabs.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-harmony-tabs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The extra 7 vp on each side — InitLife">
+  <meta property="og:description" content="Putting together the notes for HarmonyOS 1.0.0 build 1 reminded me of the four tabs at the bottom of the screen. Moving the selection from the far left to the far right made the empty space at the ends hard to ignore. The capsule looked fine vertically and oddly narrow horizontally.">
+  <meta property="og:url" content="https://initlife.com/en/diary-harmony-tabs.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#harmony-tabs">← SecretBankX · Dev diary</a>
+      <h1>The extra 7 vp on each side</h1>
+      <div class="tag"><time datetime="2026-12-15">2026.12.15</time> · HarmonyOS</div>
+      <p>Putting together the notes for HarmonyOS 1.0.0 build 1 reminded me of the four tabs at the bottom of the screen. Moving the selection from the far left to the far right made the empty space at the ends hard to ignore. The capsule looked fine vertically and oddly narrow horizontally.</p>
+      <h2>A little subtraction</h2>
+      <p>The floating tab bar reserves 12 vp at either end. A vp is a layout unit in HarmonyOS. I had 5 vp above and below the highlight. Matching that inset at the outer edge meant extending the shape by 7 vp.</p>
+      <p>Each tab clips its contents. Widening a background inside the tab simply cuts off the part that crosses the boundary. The arithmetic works and the edge stays exactly where it was.</p>
+      <h2>Drawing the highlight separately</h2>
+      <p>I moved the shared highlight to the bar, measured one tab and added 14 vp to its width. The same capsule now travels between tabs. It ignores touches so the tab underneath still receives them.</p>
+      <p>Then I went back to the middle tabs. Could an unfinished animation pull the selection back after several quick taps? What happens with reduced motion? Both cases are in the tab state tests now. Fixing the ends made me pay attention to the journey between them.</p>
+      <nav class="adjacent" aria-label="Dev diary">
+        <a href="diary-android-save.html"><span>Previous</span>The first thing I tried was Cancel</a>
+        <a href="diary-watch.html"><span>Next</span>Could an old message bring back a removed code?</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

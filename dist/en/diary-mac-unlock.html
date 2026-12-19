@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What should the button say on a Mac without Touch ID? — InitLife</title>
+  <meta name="description" content="Working on the watch this week led me to one line of text on the Mac. If fingerprint recognition is unavailable but a watch can confirm my identity, should the setting still say “Use Touch ID”?">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/diary-mac-unlock.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/diary-mac-unlock.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What should the button say on a Mac without Touch ID? — InitLife">
+  <meta property="og:description" content="Working on the watch this week led me to one line of text on the Mac. If fingerprint recognition is unavailable but a watch can confirm my identity, should the setting still say “Use Touch ID”?">
+  <meta property="og:url" content="https://initlife.com/en/diary-mac-unlock.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#mac-unlock">← SecretBankX · Dev diary</a>
+      <h1>What should the button say on a Mac without Touch ID?</h1>
+      <div class="tag"><time datetime="2026-12-13">2026.12.13</time> · macOS</div>
+      <p>Working on the watch this week led me to one line of text on the Mac. If fingerprint recognition is unavailable but a watch can confirm my identity, should the setting still say “Use Touch ID”?</p>
+      <h2>Four combinations on paper</h2>
+      <p>I drew two switches, one for fingerprints and one for the watch. That gave me four cases. Both available, fingerprint only, watch only, neither available. The third box is easy to miss if the decision ends as soon as the fingerprint check comes back empty.</p>
+      <p>My tests keep the familiar Touch ID label when it’s available. Apple Watch gets the label when fingerprints are unavailable and the system reports watch support. If neither is available, the app shouldn’t offer an imaginary option.</p>
+      <h2>What happens after the click</h2>
+      <p>Then I went back to the Keychain code. Asking for authentication and reading the item needed to unlock the app are separate steps. A watch prompt followed by a fingerprint-only rule could leave me staring at a locked window immediately after confirming.</p>
+      <p>I reused the four boxes to check the Keychain access rules. Those checks are in the code. I still want to run the whole sequence on a Mac with a paired watch and no Touch ID, from the label to the unlocked window.</p>
+      <nav class="adjacent" aria-label="Dev diary">
+        <a href="diary-watch.html"><span>Previous</span>Could an old message bring back a removed code?</a>
+        <a href="diary-icloud.html"><span>Next</span>Why I needed a third empty folder to test recovery</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
