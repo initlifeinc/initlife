@@ -3,9 +3,15 @@
 | 版本 | 开发分支 | 部署名称 | 初始可回滚版本 |
 | --- | --- | --- | --- |
 | 个人手记 | `main` | `journal` | `758bcf3` |
-| 原版名片 | `codex/card` | `card` | `352c49c` |
+| 名片与博客 | `codex/card` | `card` | `352c49c` |
 
 `codex/homepage-20261021` 留作原名片快照。两个开发分支分别维护各自的 `dist/`，共用一个生产域名，同一时间全站只有一个生效版本。两个产品子站独立发布。
+
+## 名片版博客
+
+名片版从 57ba495 开始在首页导航提供 [博客](https://initlife.com/journal.html)，[按月归档](https://initlife.com/blog.html) 和文章地址沿用手记版。352c49c 仅保留原始名片，切回该快照会缺少新增文章。手记版以根路径作为文章列表。
+
+新增 AI 编程笔记时，先在 main 维护文章和中英文列表、归档、分类计数与 sitemap，提交并推送。然后在干净的 codex/card 克隆执行 `git fetch origin` 和 `python3 ops/sync-blog.py origin/main`。脚本把手记首页复制为两种语言的 journal.html 并改写链接，保留名片首页和独立导航。核对新增图片、已删除页面、导航脚本与书签，测试后推送 codex/card。按下文从主线发布目标分支，验收后更新版本表。同步文章不自动上线。
 
 ## 分开迭代
 
