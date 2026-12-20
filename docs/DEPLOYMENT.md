@@ -1,46 +1,24 @@
-# 主站双版本维护与发布
+# 主站维护与发布
 
-| 版本 | 开发分支 | 部署名称 | 初始可回滚版本 |
-| --- | --- | --- | --- |
-| 个人手记 | `main` | `journal` | `758bcf3` |
-| 名片与博客 | `codex/card` | `card` | `352c49c` |
-
-`codex/homepage-20261021` 留作原名片快照。两个开发分支分别维护各自的 `dist/`，共用一个生产域名，同一时间全站只有一个生效版本。两个产品子站独立发布。
-
-## 名片版博客
-
-名片版从 57ba495 开始在首页导航提供 [博客](https://initlife.com/journal.html)，[按月归档](https://initlife.com/blog.html) 和文章地址沿用手记版。352c49c 仅保留原始名片，切回该快照会缺少新增文章。手记版以根路径作为文章列表。
-
-新增 AI 编程笔记时，先在 main 维护文章和中英文列表、归档、分类计数与 sitemap，提交并推送。然后在干净的 codex/card 克隆执行 `git fetch origin` 和 `python3 ops/sync-blog.py origin/main`。脚本把手记首页复制为两种语言的 journal.html 并改写链接，保留名片首页和独立导航。核对新增图片、已删除页面、导航脚本与书签，测试后推送 codex/card。按下文从主线发布目标分支，验收后更新版本表。同步文章不自动上线。
-
-## 分开迭代
-
-- 在对应分支上修改和测试。可用两个独立克隆分别预览，避免切分支时影响本地子模块。旧分支基于 352c49c，早于 SecretBankX 子模块接入。
-- 首页、文章、样式与导航按版本维护。备案、公共资源或兼容性修复单独提交，在另一分支用 `git cherry-pick -x <提交号>` 按需移植，再核对两边的路径与交互。避免把整个分支合并到另一版。
-- 为改动的 CSS、JS 和图片更新引用版本或文件名。两个版本共用域名，浏览器可能保留上次访问的资源。
-- 发布工具和版本表只在主线维护。在主线克隆中运行以下命令，不必切换工作区。先推送目标分支，再执行 `git fetch origin`。
+主站统一在 `main` 开发和发布，保留名片首页。中文页面位于 `dist/`，英文页面位于 `dist/en/`。新增文章时同步更新两种语言的 `journal.html` 列表、`blog.html` 月度归档、分类计数与 `dist/sitemap.xml`。保持首页 `index.html` 和历史文章地址稳定。两个产品子站独立发布。
 
 ## 准备新版本
 
-以名片版为例，手记版改用 `origin/main`。先确认提交和差异，按该提交的 dist 发布。纯文档、工具或子模块变更无需重新发布。
+通过本地 HTTP 和浏览器检查博客路由、图片、语言切换和返回锚点。提交并推送 main 后确认远端提交及待发布差异。纯文档、工具或子模块变更无需重新部署。
 
 ```sh
-git log -1 --oneline origin/codex/card
-./ops/stage-release.sh origin/codex/card
+git fetch origin
+git log -1 --oneline origin/main
+./ops/stage-release.sh origin/main
 ```
 
 脚本只上传指定提交中的 dist，先在临时目录解包并校验，通过后生成独立的 releases 目录。已存在的版本不会被覆盖，current 保持原样。记下打印的版本号。已有版本可直接使用。
 
 ## 全站切换与回滚
 
-先记下当前版本。新版本首次上线执行 `./ops/activate-release.sh <版本号>`，检查 `nginx -t`、线上中英文首页、随笔、文章、备案链接、静态资源和深层 404。测试通过后，在主线 [版本表](../ops/releases.conf) 只更新对应一行并提交。失败时按原版本号切回。切勿用尚未部署的分支最新提交替代已验证的版本号。
+先记下当前版本。新版本首次上线执行 `./ops/activate-release.sh <版本号>`，检查 `nginx -t`、线上中英文首页、随笔、文章、备案链接、静态资源和深层 404。测试通过后，在主线 [版本表](../ops/releases.conf) 只更新 `card` 一行并提交。失败时按原版本号切回。切勿用尚未部署的分支最新提交替代已验证的版本号。
 
-日常切换时在主线使用以下命令之一。切换前拉取最新版本表，确认目标已部署。切换不会修改 Nginx 配置。
-
-```sh
-./ops/activate-release.sh journal
-./ops/activate-release.sh card
-```
+版本表的 `card` 指向已验收的名片与博客版本，`journal` 仅保留历史手记快照，回退前核对旧版缺少的文章。切换不会修改 Nginx 配置。
 
 回滚到指定版本可直接传入提交号。服务器目录为 `root@aliyun_server:/root/workspace/initlife_website/releases/<short-sha>`，`current` 通过相对符号链接原子切换。保留旧目录，尤其是版本表和回滚记录引用的目录。
 

@@ -6,6 +6,13 @@
   const language = alternate
     ? '<a class="language-link" href="' + new URL(alternate.href).pathname + '" lang="' + (en ? 'zh-CN' : 'en') + '">' + (en ? '中文' : 'EN') + '</a>'
     : '';
+  const card = !!document.querySelector('.card-main');
+  const blog = home + 'journal.html';
+  // Keep bookmarks to categories and posts on the former journal homepage.
+  if (card && /^#(all|life|work|diary|photos|homepage|search|android-save|harmony-tabs|watch|mac-unlock|icloud|local-first)$/.test(location.hash)) {
+    location.replace(blog + location.hash);
+    return;
+  }
   const archive = location.pathname.endsWith('/blog.html');
   const header = document.querySelector('[data-site-header]');
   if (header) header.innerHTML = `
@@ -15,10 +22,10 @@
         <span>InitLife</span>
       </a>
       <nav aria-label="${en ? 'Main navigation' : '主导航'}">
-        ${journal ? `<a href="${home}" ${document.querySelector('.feed') ? 'aria-current="page"' : ''}>${en ? 'Journal' : '手记'}</a>` : ''}
-        <a href="${home}blog.html" ${archive ? 'aria-current="page"' : ''}>${en ? 'Archive' : '归档'}</a>
+        <a href="${blog}" ${journal && !card && !archive ? 'aria-current="page"' : ''}>${en ? 'Blog' : '博客'}</a>
+        ${journal && !card ? `<a href="${home}blog.html" ${archive ? 'aria-current="page"' : ''}>${en ? 'Archive' : '归档'}</a>` : ''}
         ${language}
-        <a class="message-link" href="mailto:initlifeltd@gmail.com">${en ? 'Email' : '留言'}</a>
+        <a class="message-link" href="mailto:initlifeltd@gmail.com">${card ? (en ? 'Email me' : '给我留言') : (en ? 'Email' : '留言')}</a>
       </nav>
     </div>`;
   const switcher = header?.querySelector('.language-link');

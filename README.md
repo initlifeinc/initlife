@@ -14,9 +14,9 @@ Linear 项目：[initlife 官网](https://linear.app/secretbankx/project/initlif
 
 > 本仓库及未来发布的网站均按公开环境管理。禁止提交密码、API Key、访问令牌、证书、私钥、个人隐私或其他敏感信息。
 
-## 主站双版本维护
+## 主站维护
 
-手记版在 `main` 开发，名片版在 `codex/card` 开发。`codex/homepage-20261021` 保留原版快照。两个版本分别维护各自的 `dist/`，共用主线的 [发布流程](docs/DEPLOYMENT.md) 和 [已部署版本表](ops/releases.conf)。切换作用于整个主站，提交代码不会自动切换线上版本。
+主站只维护 `main`。名片首页、博客列表、按月归档和文章全部位于 `dist/`。按[发布流程](docs/DEPLOYMENT.md)部署，验收后更新[版本表](ops/releases.conf)。
 
 ## 三个站点
 
@@ -32,7 +32,7 @@ Linear 项目：[initlife 官网](https://linear.app/secretbankx/project/initlif
 python3 -m http.server 4173 --directory dist
 ```
 
-中文首页位于 `/`，英文首页位于 `/en/`。随笔列表位于 `/blog.html` 和 `/en/blog.html`。首页、列表与文章的语言链接保留当前锚点。
+中文首页位于 `/`，英文首页位于 `/en/`。博客列表位于 `/journal.html` 和 `/en/journal.html`，归档位于 `/blog.html` 和 `/en/blog.html`。首页、列表与文章的语言链接保留当前锚点。
 
 预览子站：
 

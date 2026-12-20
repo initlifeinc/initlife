@@ -114,3 +114,7 @@
 ## 名片与博客并存
 
 - R9（02:17:39–02:20:05，146 秒）[名片版 57ba495](https://github.com/initlifeinc/initlife/commit/57ba495) 对比 352c49c 和手记版 758bcf3。新增 1 项，直接回退会丢失手记版新增文章路由，已在名片分支保留 24 条路径并新增两种语言的博客列表，未决 0 项。同步重跑无差异。Chromium 本地六种宽度和公网 390、1440 px 验证 26 条路径、[首页](https://initlife.com/)、[博客分类](https://initlife.com/journal.html#diary)、[归档](https://initlife.com/blog.html)、旧锚点、语言切换及文章返回。47 个公网文件与发布包一致，含深层 404，nginx -t 通过。
+
+## 主站合并
+
+- R1（69 秒）208fd72、a32b102、50cdf79 合并工作区。发现 1 项，旧发布流程依赖双分支，已更新[发布说明](DEPLOYMENT.md)。站内未决 0 项。dist 与 50cdf79 的 Git 树相同，按两份[列表](../dist/journal.html)和[归档](../dist/blog.html)对照主线，22 篇中英文正文一致。Chrome 390 px 检查 28 个本地路径、图片和双语入口通过。
