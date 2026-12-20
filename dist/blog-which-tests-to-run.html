@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>每次 AI 写完代码，我都想多问一句：下次怎么自动查出这个问题？ — InitLife</title>
+  <meta name="description" content="回看这次改动，哪一步检查最容易被漏掉？下次改到什么地方时，应该自动做这项检查？用什么结果判断它通过了？">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-which-tests-to-run.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="每次 AI 写完代码，我都想多问一句：下次怎么自动查出这个问题？ — InitLife">
+  <meta property="og:description" content="回看这次改动，哪一步检查最容易被漏掉？下次改到什么地方时，应该自动做这项检查？用什么结果判断它通过了？">
+  <meta property="og:url" content="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=20261215-notes" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#which-tests-to-run">← 文章归档</a>
+      <h1>每次 AI 写完代码，我都想多问一句：下次怎么自动查出这个问题？</h1>
+      <div class="tag"><time datetime="2026-12-20">2026.12.20</time> · 工作记录</div>
+      <p><strong>“回看这次改动，哪一步检查最容易被漏掉？下次改到什么地方时，应该自动做这项检查？用什么结果判断它通过了？”</strong></p>
+      <p>这句提示词适合在代码审查结束时发给 AI。我的目标很简单。让每一次开发过程中产生的有效判断，都有机会降低下一次开发的成本。</p>
+      <h2>为什么要问“下次”</h2>
+      <p>我给 AI 写过 1,273 行测试规范。里面有很多能直接运行的命令。可每次换个会话，它还得重新读规范、追调用关系、找测试目标，才能决定这次该跑哪几组。</p>
+      <p>最容易丢的，恰好是上次审查里那句“幸好又查了一下”。</p>
+      <p>有一次我换了启动测试的方式。终端明明显示跑了 3 项，结果 OK。汇总报告却把它当成普通命令，连测试数都没记下来。修好后，同样的入口才在报告里留下了 3 项通过。</p>
+      <h2>把一句提醒写进工程</h2>
+      <p>如果只记一句“以后仔细看报告”，下一次还得有人记得。我更希望 AI 给出这样一条可以落地的规则。</p>
+      <p><strong>只要改动测试运行器，就连同报告统计一起测。拿一组已知有 3 项的测试跑一遍，核对报告是否认出了测试类型，是否准确记下 3 项通过。</strong></p>
+      <p>这就是我说的“变更范围与验证范围的映射”。把改动和测试连起来的，是中间那个理由。运行器可以正常退出，报告却可能漏记结果。</p>
+      <h2>下次开发，哪一步可以省下来</h2>
+      <p>现在，这套开发工具的自检脚本已经能替我选出相关测试。我分别输入两条文件路径，模拟两次单文件变更。</p>
+      <p>改日志运行器，脚本选中运行和报告两组，共 33 项。改判断源码是否变化的公共脚本，七组全选，共 176 项。后者一旦漏掉源文件，后面的测试就可能一直在验证昨天编好的程序。</p>
+      <p>两套本地自检都通过了。这里测的是 Harness 本身。能确认的是，下一次改运行器时，Agent 可以直接从两组相关测试开始。具体节省了多少时间，我还没测过。</p>
+      <p>最后，我会再给 AI 一句提示词，防止经验越积越多，规范也越写越厚。</p>
+      <p><strong>“先查工程里有没有同类规则。能用现有脚本选出检查，就补触发条件。能稳定复现错误，就补回归测试。还需要人判断的地方，写清适用条件和例外。”</strong></p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ask your coding agent one more question. How can we catch this automatically next time? — InitLife</title>
+  <meta name="description" content="Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-which-tests-to-run.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-which-tests-to-run.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ask your coding agent one more question. How can we catch this automatically next time? — InitLife">
+  <meta property="og:description" content="Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?">
+  <meta property="og:url" content="https://initlife.com/en/blog-which-tests-to-run.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=20261215-notes" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#which-tests-to-run">← Archive</a>
+      <h1>Ask your coding agent one more question. How can we catch this automatically next time?</h1>
+      <div class="tag"><time datetime="2026-12-20">2026.12.20</time> · Work</div>
+      <p><strong>“Which check was easiest to miss in this change? What future edit should trigger it automatically? What result would tell us it passed?”</strong></p>
+      <p>I’d use this prompt at the end of a code review. Every good judgment call we make today has a chance to make the next change cheaper.</p>
+      <h2>Why ask about next time?</h2>
+      <p>I wrote a 1,273-line testing guide full of commands my agent could run. Each new session still had to read the guide, trace calls and hunt for test targets to figure out which commands belonged together.</p>
+      <p>The part that kept getting lost was the moment in a review when someone said, “Good thing we checked.”</p>
+      <p>Once, I changed how I launched tests. The terminal said three tests had run and ended with “OK.” The report treated the run as an ordinary command and recorded no count. After I fixed the detection rule, the same launcher produced a report showing three passes.</p>
+      <h2>Give the check a trigger</h2>
+      <p>“Remember to read the report” still requires someone to remember. Here’s the rule I’d want from my agent.</p>
+      <p><strong>When the test runner changes, run the reporting tests too. Use a suite with three known passing tests. Verify that the report recognizes the test type and records three passes.</strong></p>
+      <p>The reason ties the change to the check. The runner can exit successfully while the report loses the results.</p>
+      <h2>What the next session can skip</h2>
+      <p>I gave the harness two file paths, one at a time, to simulate two single-file edits. The log runner selected two groups, execution and reporting, with 33 tests. The script that detects source changes selected all seven groups, or 176 tests. If that script misses a source file, I could spend the day testing yesterday’s build.</p>
+      <p>Both sets passed locally. This experiment covered the harness itself. The next agent can start with the two relevant groups already selected. I haven’t measured the time saved.</p>
+      <p>I’d finish with a second prompt to keep the guide from growing with every review.</p>
+      <p><strong>“Look for an existing rule first. If a script can select the check, add the trigger there. If you can reproduce the failure reliably, add a regression test. Where judgment is still needed, record when the rule applies and when it doesn’t.”</strong></p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
