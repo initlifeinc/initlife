@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>验收 256 条记录，为什么要多读一条？ — InitLife</title>
+  <meta name="description" content="我故意多塞了一条记录，连逐条比对都通过了。问题出在读取上限。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-one-more-row.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-one-more-row.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-one-more-row.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-one-more-row.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="验收 256 条记录，为什么要多读一条？ — InitLife">
+  <meta property="og:description" content="我故意多塞了一条记录，连逐条比对都通过了。问题出在读取上限。">
+  <meta property="og:url" content="https://initlife.com/blog-one-more-row.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#one-more-row">← 文章归档</a>
+      <h1>验收 256 条记录，为什么要多读一条？</h1>
+      <div class="tag"><time datetime="2026-12-21">2026.12.21</time> · 工作记录</div>
+      <p>如果要验证恢复后恰好有 256 条记录，我会让列表接口最多返回 257 条。只要把上限写成 256，测试就可能永远看不见多出来的那条。</p>
+      <p>这次改恢复测试，碰到了两个方向相反的坑。接口默认只取前 100 条。把这一页的长度当成总数，明明恢复齐了也会报少。把上限改成预期总数，看起来刚好，又可能放过多出来的数据。</p>
+      <p>我用一串编号做了个小实验。先放入 1 到 256，再往末尾添一个 257。把读取上限设为 256，两次拿到的编号一模一样，连逐条比对都能通过。把上限调到 257，第二次才露了馅。</p>
+      <p>还有一种错法。我把第 256 条换成了别的记录。这次数量正好，多读一条也帮不上忙。所以我还要核对记录的唯一标识，确认该回来的每一条都回来了。</p>
+      <p>这招有个前提。测试数据固定，接口也确实会按请求的上限返回足够多的记录。如果服务端每页最多给 100 条，就得继续翻页，直到确认没有下一页。</p>
+      <p>写完这类断言，我会故意往测试数据里多塞一条。要是测试还绿着，就该看看是谁先把结果截短了。</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
