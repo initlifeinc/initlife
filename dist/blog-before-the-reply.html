@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>测试本地保存，先让云端晚点回答 — InitLife</title>
+  <meta name="description" content="两次改名，最后都对。把检查挪到同步回复之前，才看出哪一次保存一直在等。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-before-the-reply.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="测试本地保存，先让云端晚点回答 — InitLife">
+  <meta property="og:description" content="两次改名，最后都对。把检查挪到同步回复之前，才看出哪一次保存一直在等。">
+  <meta property="og:url" content="https://initlife.com/blog-before-the-reply.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#before-the-reply">← 文章归档</a>
+      <h1>测试本地保存，先让云端晚点回答</h1>
+      <div class="tag"><time datetime="2026-12-28">2026.12.28</time> · 工作记录</div>
+      <p>要验证本地保存能不能独立完成，我会先扣住一次同步请求的回复。等本机改完名字、重新读到新名字，再放行这条回复。</p>
+      <p>只看最后的结果，很容易漏掉一种让人烦躁的体验。你改了两个字，点保存，等到远端有了动静，才终于能离开这个页面。回头一查，两个字都在。</p>
+      <p>这次写同步测试时，我在下载和上传各留了一个停顿。测试等到请求确实发出去，再改同一条记录的名字，随后从本地重新读取。给这一步留一个超时时间，免得保存和回复互相等待，测试也跟着卡住。</p>
+      <p>我还用临时文件做了个小对照。一个版本直接写，另一个版本等收到放行信号才写。跑完以后，两个文件里都是新名字。把检查往前挪到放行之前，只有直接写的那一版能读回新名字。</p>
+      <p>放行以后还有一件事要查。另一端改的是备注，这一端改的是名字。等同步结束，两处修改都得还在。</p>
+      <p>临时文件的实验只能说明这道检查能分辨两种等待关系。真机上点完保存多久能离开页面，还得单独测。下次遇到“最后都对，就是要等”的问题，我会先问一句，哪一步本来就该在回复到来之前完成？</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

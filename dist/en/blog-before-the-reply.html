@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>To test a local save, hold back the sync reply — InitLife</title>
+  <meta name="description" content="Both saves looked right at the end. Only one finished before the reply arrived.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-before-the-reply.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-before-the-reply.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="To test a local save, hold back the sync reply — InitLife">
+  <meta property="og:description" content="Both saves looked right at the end. Only one finished before the reply arrived.">
+  <meta property="og:url" content="https://initlife.com/en/blog-before-the-reply.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#before-the-reply">← Archive</a>
+      <h1>To test a local save, hold back the sync reply</h1>
+      <div class="tag"><time datetime="2026-12-28">2026.12.28</time> · Work</div>
+      <p>To find out whether a local save can finish on its own, I hold back a reply from the sync service. I let it through only after I’ve renamed a record and read the new name back locally.</p>
+      <p>Checking the final result alone can hide a frustrating experience. You change two letters, tap Save, and wait for the server before you can leave the screen. When you go back to check, both letters are there.</p>
+      <p>In a recent sync test, I put one pause in the download and another in the upload. At each pause, the test waits for the request to go out, renames the same record, and reads it back locally. The check needs a timeout. Otherwise the save could be waiting for the reply while the test waits for the save.</p>
+      <p>I tried a small experiment with temporary files, too. One version wrote the name immediately. The other waited for a signal before writing. Both files held the new name at the end. When I moved the check ahead of the signal, only the first version could read the new name back in time.</p>
+      <p>There’s still something to check after the reply arrives. The other device edited the note while this one changed the name. Both edits should survive the sync.</p>
+      <p>The file experiment only shows that the check can tell the two behaviors apart. Measuring how soon someone can leave the screen after tapping Save takes a separate test on a device. Next time everything looks right at the end but feels slow along the way, I’ll ask which step should have finished before the reply arrived.</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
