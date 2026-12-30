@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>已经是 WebP 了，两张截图怎么还能缩小 88.7%？ — InitLife</title>
+  <meta name="description" content="两张图的尺寸和透明度都没变。还有一行小灰字，得放大看看。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-same-webp.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-same-webp.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-same-webp.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-same-webp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="已经是 WebP 了，两张截图怎么还能缩小 88.7%？ — InitLife">
+  <meta property="og:description" content="两张图的尺寸和透明度都没变。还有一行小灰字，得放大看看。">
+  <meta property="og:url" content="https://initlife.com/blog-same-webp.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#same-webp">← 文章归档</a>
+      <h1>已经是 WebP 了，两张截图怎么还能缩小 88.7%？</h1>
+      <div class="tag"><time datetime="2026-12-30">2026.12.30</time> · 工作记录</div>
+      <p>下次再给产品页减重，我会先看图片是怎么编码的。光看文件名，这次改动前后连扩展名都没变。</p>
+      <p>首页有两张应用截图，一张手机，一张桌面。都是 WebP，加起来有 1,559,452 字节。点开还能放大看，我想先保留原来的尺寸，看看换一种编码能省多少。</p>
+      <p>原来两张图都用了无损编码。这次改用有损 WebP，质量参数设为 85。手机截图从约 752 KB 降到 90 KB，桌面截图从约 808 KB 降到 87 KB。合计 176,446 字节，比原来少了 88.7%。</p>
+      <p>我把两版文件都解码，先核对宽高，再把每个像素的透明度拿出来比较。两项都一致。可把一行小字压糊了，它照样能通过这两项检查。</p>
+      <p>所以再做一次，我会挑一行最小的灰字、一条最细的分隔线，在网页实际展示尺寸和点击放大后各看一遍。哪张图经不起放大，就单独调高它的质量，没必要让另一张也跟着变大。</p>
+      <p>这里的 88.7% 只算这两个文件。至于读者能早多久看到首页，还得打开浏览器另测。</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
