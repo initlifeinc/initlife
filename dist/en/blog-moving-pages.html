@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Where did C go on page two? — InitLife</title>
+  <meta name="description" content="Delete one entry between requests and a list can pass both the count and duplicate checks while missing an item.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/blog-moving-pages.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-moving-pages.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-moving-pages.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-moving-pages.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Where did C go on page two? — InitLife">
+  <meta property="og:description" content="Delete one entry between requests and a list can pass both the count and duplicate checks while missing an item.">
+  <meta property="og:url" content="https://initlife.com/en/blog-moving-pages.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#moving-pages">← Archive</a>
+      <h1>Where did C go on page two?</h1>
+      <div class="tag"><time datetime="2026-12-31">2026.12.31</time> · Work</div>
+      <p>The directory has three entries. The screen shows three distinct entries. One is missing anyway. While working on pagination, I walked through this with four letters.</p>
+      <p>Start with A, B, C, D, two per page. The first request gives me A and B. Then another device deletes A. The directory now reads B, C, D.</p>
+      <p>When I tap Load More, the request skips two entries because I’ve already seen two. This time it skips B and C. Page two brings back just D. Appended to the old page, that gives me A, B, D.</p>
+      <p>C has slipped back onto a page I’ve already read. Worse, the stale A fills the gap perfectly. Both the count and the duplicate check pass.</p>
+      <p>I now send the directory version with the next request. If the version has changed, the query starts over. The screen has a job to do here too. It needs to recognize a fresh first page, replace A and B with B and C, then fetch D. If it keeps appending, I still get a mixture of two directories.</p>
+      <p>Starting over can mean fetching pages twice. My example assumes the list settles down after the deletion. For a constantly changing directory, I’d consider keeping readers on a single snapshot while they page through it.</p>
+      <p>Next time I test Load More, I’ll delete the first entry between requests and compare the IDs on screen with the current directory, one by one.</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

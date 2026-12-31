@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翻到第二页，C 去哪儿了？ — InitLife</title>
+  <meta name="description" content="在两次请求之间删掉第一条。总数没错，也没有重复，屏幕上却少了 C。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-moving-pages.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-moving-pages.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-moving-pages.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-moving-pages.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="翻到第二页，C 去哪儿了？ — InitLife">
+  <meta property="og:description" content="在两次请求之间删掉第一条。总数没错，也没有重复，屏幕上却少了 C。">
+  <meta property="og:url" content="https://initlife.com/blog-moving-pages.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#moving-pages">← 文章归档</a>
+      <h1>翻到第二页，C 去哪儿了？</h1>
+      <div class="tag"><time datetime="2026-12-31">2026.12.31</time> · 工作记录</div>
+      <p>列表里有三条记录，屏幕上也有三条，没有重复，偏偏漏了一条。改目录分页时，我用四个字母把这件事走了一遍。</p>
+      <p>原来的顺序是 A、B、C、D，每页两条。第一屏拿到 A、B。就在这时，另一端删掉了 A。现在的顺序变成了 B、C、D。</p>
+      <p>继续加载时，如果还按「前两条看过了」跳过两条，这次跳过的就是 B 和 C。第二页只拿到 D。接在旧页面下面，屏幕上成了 A、B、D。</p>
+      <p>C 被挤进了已经读过的那一页。更麻烦的是，早该消失的 A 刚好补上了它的空缺。查总数、查重复，两项都能过。</p>
+      <p>这次我让翻页请求带上目录版本。版本变了，就从头取。界面也得认出这是新的第一页，用 B、C 换掉旧的 A、B，再往下读 D。只改取数那一头，界面照旧往后追加，还是会把两份目录拼在一起。</p>
+      <p>从头取有代价，已经读过的页可能要重读。这个小例子假设删除之后列表就稳定了。要是目录一直在变，还得考虑让读者在同一份快照上翻完。</p>
+      <p>下次测「加载更多」，我会特意在两次请求之间删掉第一条，最后把屏幕上的编号和新目录逐个对一遍。</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
