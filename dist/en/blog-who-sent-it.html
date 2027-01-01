@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Both names were right. The file went the wrong way. — InitLife</title>
+  <meta name="description" content="I tried putting the recipient first in a translation. Both names appeared exactly once, but the sender got the file.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-who-sent-it.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Both names were right. The file went the wrong way. — InitLife">
+  <meta property="og:description" content="I tried putting the recipient first in a translation. Both names appeared exactly once, but the sender got the file.">
+  <meta property="og:url" content="https://initlife.com/en/blog-who-sent-it.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#who-sent-it">← Archive</a>
+      <h1>Both names were right. The file went the wrong way.</h1>
+      <div class="tag"><time datetime="2027-01-01">2027.01.01</time> · Work</div>
+      <p>When I test placeholders in translations, I deliberately write a translation that reverses the order of two names. Then I check who did what. A test that only looks for both names can miss a perfectly fluent mistake.</p>
+      <p>While working on localization, I tried a small example in Qt. I passed in two names, Lin first and Sam second. The English sentence read “Lin sent a file to Sam.”</p>
+      <p>For the Chinese translation I wanted to start with the recipient. In English, the new wording would be “Sam received a file from Lin.”</p>
+      <p>I first left two unnumbered slots in the Chinese template. The converter numbered them in reading order. The result, “Lin 收到了 Sam 发来的文件”, means Lin received a file from Sam. Both names appeared exactly once. The grammar was fine.</p>
+      <p>Then I tried “%2 收到了 %1 发来的文件”. The second argument came first, and the first argument went just before the words for “sent by”. Same names, same input order. This time Sam got the file.</p>
+      <p>Numbers help only if the translator knows who each number stands for. I’d add a note beside this string saying that the first argument is the sender and the second is the recipient. Then I’d put the entire expected sentence in the test.</p>
+      <p>If I could add just one case, I’d choose two arguments of the same type that still make sense when swapped. Those are the mistakes the formatter will happily print.</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

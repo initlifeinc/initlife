@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>两个人名都对，文件却送反了 — InitLife</title>
+  <meta name="description" content="换个语序，让收件人先出场。两个名字都填进去了，怎么变成发件人收到了文件？">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-who-sent-it.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-who-sent-it.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="两个人名都对，文件却送反了 — InitLife">
+  <meta property="og:description" content="换个语序，让收件人先出场。两个名字都填进去了，怎么变成发件人收到了文件？">
+  <meta property="og:url" content="https://initlife.com/blog-who-sent-it.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#who-sent-it">← 文章归档</a>
+      <h1>两个人名都对，文件却送反了</h1>
+      <div class="tag"><time datetime="2027-01-01">2027.01.01</time> · 工作记录</div>
+      <p>测试翻译里的占位符，我会特意写一句把两个人名调换位置的译文，再核对谁做了什么。只检查名字有没有填进去，很容易放过一句读起来特别顺的错话。</p>
+      <p>这次整理多语言文案，我在本机用 Qt 做了个小实验。给模板传两个名字，先传 Lin，再传 Sam。英文原句是“Lin sent a file to Sam”。</p>
+      <p>换个说法，从收件人讲起。我想看到的是“Sam 收到了 Lin 发来的文件”。</p>
+      <p>我先给中文模板留了两个没有编号的空位。转换程序按出现顺序给它们编号，结果是“Lin 收到了 Sam 发来的文件”。两个名字都在，各出现一次，连语法也挑不出毛病。</p>
+      <p>再试一次，我把模板写成“%2 收到了 %1 发来的文件”。第二个参数先出场，第一个参数留在“发来”前面。传入的名字和顺序都没动，这回收件人对了。</p>
+      <p>编号能保住参数的位置，前提是写译文的人知道每个位置代表谁。所以我会在这条文案旁边多写一行说明，第一位是发件人，第二位是收件人。再把整句预期结果放进测试。</p>
+      <p>如果只能多加一个用例，我会选两个同类型、换了位置也能读通的参数。这样的错误，程序最容易安安静静地替你填好。</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
