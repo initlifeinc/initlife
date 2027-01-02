@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Both translations agreed. How were they 15 days off? — InitLife</title>
+  <meta name="description" content="I changed a single date in a local copy and checked where it appeared across four pages.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/en/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-two-wrong-dates.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Both translations agreed. How were they 15 days off? — InitLife">
+  <meta property="og:description" content="I changed a single date in a local copy and checked where it appeared across four pages.">
+  <meta property="og:url" content="https://initlife.com/en/blog-two-wrong-dates.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#two-wrong-dates">← Archive</a>
+      <h1>Both translations agreed. How were they 15 days off?</h1>
+      <div class="tag"><time datetime="2027-01-02">2027.01.02</time> · Work</div>
+      <p>When I check a bilingual page, I now change a date locally and watch which pages pick it up. Putting the two translations side by side can miss a surprisingly simple mistake.</p>
+      <p>I rebuilt a site from two revisions, one before a fix to the terms page and one after. In the older build, the Chinese page said “更新于 2026 年 12 月 14 日” and the English page said “Updated December 14, 2026.” A perfect match.</p>
+      <p>Both source files for the terms said December 29.</p>
+      <p>The build script kept a complete “Updated” line for each language, date included. When the dates changed in the source files, the script kept pasting the old lines onto the pages.</p>
+      <p>To check the fix, I replaced the date in a temporary copy of the Chinese terms with a conspicuous test string. The old build showed it on none of the four pages I checked. In the new build it appeared only on the Chinese terms page. The English terms and both privacy pages stayed free of the marker. I repeated the experiment with just the English date and the result switched sides.</p>
+      <p>That little test distinguishes two fixes that look identical today. Editing the 14 to a 29 in the script would also give me two correct pages. Reading the date from the terms file means nobody has to remember the script next time.</p>
+      <p>I’ve added a question to my checklist. When I change one field, which pages should change with it, and which should stay put?</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-personal-card>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>中英文日期对上了，怎么还差了 15 天？ — InitLife</title>
+  <meta name="description" content="我在本地只改了一个字段，再看四张网页里哪一张跟着变了。">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://initlife.com/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://initlife.com/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="en" href="https://initlife.com/en/blog-two-wrong-dates.html">
+  <link rel="alternate" hreflang="x-default" href="https://initlife.com/blog-two-wrong-dates.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="中英文日期对上了，怎么还差了 15 天？ — InitLife">
+  <meta property="og:description" content="我在本地只改了一个字段，再看四张网页里哪一张跟着变了。">
+  <meta property="og:url" content="https://initlife.com/blog-two-wrong-dates.html">
+  <link rel="icon" href="/assets/initlife-logo.png?v=20261021-logo-size2" type="image/png">
+  <link rel="stylesheet" href="/assets/card.css?v=20261215-notes">
+  <script src="/assets/site.js?v=card-blog1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header data-site-header></header>
+  <main class="frame" id="main">
+    <article class="reading">
+      <a href="blog.html#two-wrong-dates">← 文章归档</a>
+      <h1>中英文日期对上了，怎么还差了 15 天？</h1>
+      <div class="tag"><time datetime="2027-01-02">2027.01.02</time> · 工作记录</div>
+      <p>核对双语页面时，我现在会在本地改一次日期，再看生成的网页跟不跟着变。只把中文和英文摆在一起看，有一种错很难发现。</p>
+      <p>我把一次服务条款页面修复前后的代码分别拿出来，重新生成了两遍网站。旧版中文写着“更新于 2026 年 12 月 14 日”，英文写着“Updated December 14, 2026”。两边严丝合缝。</p>
+      <p>可两份条款源文件里，写的都是 12 月 29 日。</p>
+      <p>原来，生成脚本给中文和英文各存了一句完整的“更新于……”，日期也跟着写在里面。改条款时，源文件里的日期更新了，脚本还在把那两句旧话贴回网页。</p>
+      <p>我想验证修复有没有用，就在临时副本里把中文条款的日期换成一串醒目的测试字符。旧脚本跑完，四处都找不到它。换成新脚本，只有中文条款页出现了这串字符，英文条款和两种语言的隐私页都没出现。再单独改英文，结果也跟着换了边。</p>
+      <p>这一步能分清两种看起来一样的修法。把脚本里的 14 改成 29，今天也能交出两张正确的页面。让脚本直接读条款里的日期，下次改条款才不用再想起还有个脚本。</p>
+      <p>所以我会在验收单上多留一句，改动一个字段，哪些页面应该变，哪些页面必须保持原样？</p>
+    </article>
+  </main>
+  <footer class="card-footer frame">
+    <p>© <span data-year>2026</span> InitLife</p>
+    <div class="filings"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙ICP备14001301号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020822" target="_blank" rel="noopener noreferrer" lang="zh-CN">浙公网安备33011002020822号</a></div>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
